@@ -4,7 +4,7 @@ import base64, hashlib, io, json, shutil, stat, subprocess, zipfile
 from urllib.parse import urlsplit
 from pathlib import Path
 from routing import build_index,metadata
-from build_catalog import RETIRED_PLUGIN_IDS,load_listings
+from build_catalog import RETIRED_PLUGIN_IDS,load_listings,validate_host_features
 ROOT=Path(__file__).resolve().parents[1]
 def validate_private(p):
  assert p.get('distribution')=='private'
@@ -32,6 +32,7 @@ def main():
  assert 0<len(items)<=200;seen=set();total=0
  for p in items:
   assert p['id'] not in seen;seen.add(p['id']);assert p['kind']=='plugin'
+  validate_host_features(p)
   if p.get('distribution')=='private':
    validate_private(p)
    continue

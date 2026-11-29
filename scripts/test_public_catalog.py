@@ -33,6 +33,11 @@ class PublicListingTest(unittest.TestCase):
   item=self.listing()
   item.update(id='office',package='packages/office/1.3.0-a1f8e9e505af.zip')
   with self.assertRaisesRegex(AssertionError, 'retired plugin'):self.load(item)
+ def test_host_features_are_capability_ids_not_display_copy(self):
+  valid=self.listing(features=['plugin-tool-images-v1'], description='查看分支树和拓扑图')
+  self.assertEqual(self.load(valid),[valid])
+  with self.assertRaisesRegex(AssertionError,'host capability IDs'):
+   self.load(self.listing(features=['独立 Git 日志、分支树和拓扑图']))
  def test_source_compatibility_is_explicit_bounded_and_preserved(self):
   valid=dict(minAideVersion='0.1.17.6 RC1',features=['provider-support-usd-v1'])
   self.assertEqual(self.load(self.listing(sourceCompatibility=valid))[0]['sourceCompatibility'],valid)
