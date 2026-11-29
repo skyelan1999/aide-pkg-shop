@@ -20,6 +20,12 @@ PERMISSIONS = {
  'planning':'注册任务协调工具；真实任务执行和管理操作沿用 Aide 权限。',
  'utilities':'读取日期、时间或本地算法数据；以详情和源码为准。',
 }
+def validate_host_features(item):
+ features=item.get('features',[])
+ assert isinstance(features,list) and len(features)<=16, 'invalid host feature array'
+ assert all(isinstance(f,str) and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}',f) for f in features), 'features must contain host capability IDs; use description or readme for display text'
+ assert len(features)==len(set(features)), 'duplicate host capability ID'
+
 def load_listings(directory=ROOT/'listings'):
  items=[];seen=set(CATEGORY)
  for listing in sorted(directory.glob('*.json')):
@@ -35,6 +41,7 @@ def load_listings(directory=ROOT/'listings'):
    name=item['package']
    assert name.startswith('packages/'+item['id']+'/') and '..' not in Path(name).parts and '\\' not in name
    assert re.fullmatch('[a-f0-9]{64}',item['sha256']) and 0<item['bytes']<=24*1024*1024
+  validate_host_features(item)
   c=item.get('sourceCompatibility')
   if c is not None:
    assert isinstance(c,dict) and re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[ -][A-Za-z0-9.-]+)?',c.get('minAideVersion',''))

@@ -52,7 +52,7 @@
     },
     "compare": {
       "name": "Compare · Commercial",
-      "description": "Local read-only comparisons and Git logs for workspaces and authorized local Git refs. Offline activation required.",
+      "description": "Local read-only comparison and Git history with a branch tree, commit graph and linked diffs. Select a workspace or an authorized local reference and browse cached Gerrit, GitHub and GitLab review refs, without live remote checks. Offline activation is required.",
       "dependencies": [
         "Requires the 0.5.0 offline licensing component and a matching new Compare license; older licenses should remain on 0.4.1.",
         "Local Git refs must be authorized by both Aide and the local component; SSH/SFTP is not supported.",
