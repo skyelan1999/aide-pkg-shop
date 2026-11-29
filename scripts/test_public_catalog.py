@@ -1,6 +1,7 @@
-import hashlib,json,re,tempfile,unittest
+import hashlib,io,json,re,tempfile,unittest,zipfile
 from pathlib import Path
 from build_catalog import load_listings
+from verify_catalog import verify_package_manifest
 
 class PublicListingTest(unittest.TestCase):
  def listing(self,**changes):
@@ -43,4 +44,15 @@ class PublicListingTest(unittest.TestCase):
   self.assertEqual(self.load(self.listing(sourceCompatibility=valid))[0]['sourceCompatibility'],valid)
   for c in [dict(valid,features=[]),dict(valid,minAideVersion='bad'),dict(valid,features=['unknown space']),dict(valid,features=['x','x'])]:
    with self.assertRaises(AssertionError):self.load(self.listing(sourceCompatibility=c))
+ def test_package_manifest_accepts_only_a_flat_root_or_plugin_id_wrapper(self):
+  for prefix,extra,valid in [('',None,True),('example/',None,True),('other/',None,False),('example/','outside.js',False),('example/','example/index.js/',False)]:
+   buf=io.BytesIO()
+   with zipfile.ZipFile(buf,'w') as z:
+    z.writestr(prefix+'manifest.json',json.dumps({'id':'example','version':'1.0.0','main':'index.js'}))
+    z.writestr(prefix+'index.js' if extra!='example/index.js/' else extra,'')
+    if extra=='outside.js':z.writestr(extra,'')
+   with zipfile.ZipFile(buf) as z:
+    if valid:verify_package_manifest(z,'example','1.0.0')
+    else:
+     with self.assertRaises(AssertionError):verify_package_manifest(z,'example','1.0.0')
 if __name__=='__main__':unittest.main()

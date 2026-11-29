@@ -1,0 +1,44 @@
+{
+  "id": "gemini-supporter",
+  "kind": "plugin",
+  "name": "GeminiSupporter",
+  "description": "Google Gemini 官方原生端点的 USD Standard 离线计价；实际预付余额请查看 Google AI Studio。",
+  "version": "0.1.0",
+  "author": "skyelan1999",
+  "category": "workspace",
+  "icon": "workspace",
+  "package": "packages/gemini-supporter/0.1.0-a85bb6ed59e0.zip",
+  "sha256": "a85bb6ed59e067bcc6455979371024c6b7d9e3f82bf87ed8bc869259d817c0a0",
+  "bytes": 4630,
+  "minAideVersion": "0.1.19.0 RC6",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "dependencies": [
+    "Aide 0.1.19.0 RC6 可安装并读取计价档案；原生模型调用及余额入口需要含原生 Gemini 适配的后续宿主。",
+    "只匹配 Google 官方原生端点与精确模型 ID；不支持 OpenAI 兼容路径、代理及未列出的别名。"
+  ],
+  "permissions": "数据插件不保存 API Key、不进行网络调用、不注册工具。",
+  "trustNotice": "MIT 社区插件，非 Google 官方产品。估算不是账单或账户余额；市场与 Release 分发同一份 ZIP。",
+  "features": [],
+  "source": "https://github.com/skyelan1999/aide-pkg-GeminiSupporter/tree/794cd6aaab08c83acc42602370552f97c997baee",
+  "license": "MIT",
+  "readme": "# GeminiSupporter\n\nAide 的 Google Gemini 官方计价支持插件。插件只提供数据目录，不代理网络请求、不保存 API Key、不注册工具，也不执行模型或工具调用。\n\n## 支持范围\n\n- 官方主机：`generativelanguage.googleapis.com`\n- 原生 API 路径：`/v1beta`、`/v1`\n- 币种与档位：USD，Standard，按每 100 万 token 计价\n- 精确匹配模型 ID；未列出的模型、代理域名和兼容端点不会被猜测计价\n- 输入、缓存输入、输出（含 thinking tokens）费用；Pro 模型按 200k prompt 分档\n\n首版目录：`gemini-3.8-flash`、`gemini-3.6-flash`、`gemini-3.5-flash-lite`、`gemini-3.1-pro-preview`、`gemini-3.1-pro-preview-customtools`、`gemini-3.1-flash-lite`、`gemini-3-flash-preview`、`gemini-2.5-pro`、`gemini-2.5-flash`、`gemini-2.5-flash-lite`。\n\n## 边界\n\n- 价格适用于文本、图片和视频输入的标准档；部分模型的音频输入价格不同，本目录不用于音频费用核算。\n- 不包含 Batch、Flex、Priority、Contributor、缓存存储时长、Grounding、Live API、图片生成或音频输出费用。\n- `gemini-3.8-flash` 与 `gemini-3.6-flash` 使用截至 2026-12-31 的促销标准价；2027-01-01 起必须更新目录。\n- 本插件只计价。Gemini `generateContent` 协议、流式响应、工具闭环和 `thoughtSignature` 回放由 Aide 提供商适配实现。\n- 不查询 Google 账户余额。Prepay 当前余额和交易记录须在 [Google AI Studio Billing](https://aistudio.google.com/billing) 查看；本地累计费用不等于账户剩余余额。\n\n价格依据与更新说明见 [`docs/RESEARCH-20261129.md`](https://github.com/skyelan1999/aide-pkg-GeminiSupporter/blob/794cd6aaab08c83acc42602370552f97c997baee/docs/RESEARCH-20261129.md)。\n\n## 安装\n\n运行 `npm run package` 后，在 Aide 插件页面上传 `dist/aide-pkg-gemini-supporter-v0.1.0.zip` 并启用。随后在模型设置中选择 Google Gemini 提供商；只有官方 Base URL 和已声明模型 ID 会命中此目录。\n\n## 验证\n\n```sh\nnpm test\nnpm run package\n```\n\n[GitHub Release v0.1.0](https://github.com/skyelan1999/aide-pkg-GeminiSupporter/releases/tag/v0.1.0)\n",
+  "screenshots": [],
+  "changelog": "首版：官方原生端点、USD Standard 计价、缓存及 Pro 输入分档；无账户余额同步。",
+  "distribution": "public",
+  "routing": {
+    "keywords": [
+      "Gemini",
+      "GeminiSupporter",
+      "Google",
+      "USD",
+      "计价",
+      "缓存"
+    ],
+    "extensions": [],
+    "summary": "为 Google Gemini 原生接口提供 USD Standard 离线费率。"
+  }
+}
