@@ -17,6 +17,19 @@ def validate_private(p):
  if c.get('purchaseURL'):
   u=urlsplit(c['purchaseURL']);assert u.scheme=='https' and u.hostname and not u.username and not u.password and not u.fragment
 
+def verify_package_manifest(z, ident, version):
+ names=z.namelist()
+ assert len(names)==len(set(names)), 'duplicate ZIP entry'
+ prefix=''
+ if 'manifest.json' not in names:
+  prefix=ident+'/'
+  assert prefix+'manifest.json' in names and all(n.startswith(prefix) for n in names), 'ZIP must have a flat root or a single plugin-ID wrapper'
+ m=json.loads(z.read(prefix+'manifest.json'))
+ assert m['id']==ident and m['version']==version
+ entry=m['main']
+ assert isinstance(entry,str) and entry and not entry.startswith('/') and '\\' not in entry and '..' not in Path(entry).parts
+ assert prefix+entry in names and not z.getinfo(prefix+entry).is_dir(), 'plugin entrypoint missing'
+
 def main():
  d=json.loads((ROOT/'catalog.json').read_text());assert d['schemaVersion']==1
  assert all(p.get('routing') is not None for p in d['plugins']+d.get('privateListings',[])), 'routing metadata missing; run python3 scripts/routing.py'
@@ -47,7 +60,7 @@ def main():
     assert not entry.filename.startswith('/') and '..' not in Path(entry.filename).parts and not stat.S_ISLNK(entry.external_attr>>16)
     expanded+=entry.file_size
    assert expanded<=64*1024*1024
-   m=json.loads(z.read('manifest.json'));assert m['id']==p['id'] and m['version']==p['version'];assert m['main'] in z.namelist()
+   verify_package_manifest(z,p['id'],p['version'])
   total+=len(raw)
  private_ids=[p['id'].lower() for p in items if p.get('distribution')=='private']
  english=json.loads((ROOT/'catalog-en.json').read_text());assert english['schemaVersion']==1 and isinstance(english['plugins'],dict)

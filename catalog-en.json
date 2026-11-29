@@ -42,7 +42,9 @@
     "browser-control": {
       "name": "Browser Control",
       "description": "A standalone headless Chromium browser for reading real page content, links, and controls, with navigation, clicking, input, scrolling, and optional Safari switching.",
-      "dependencies": ["Aide browser runtime; Safari mode requires the host bridge."],
+      "dependencies": [
+        "Aide browser runtime; Safari mode requires the host bridge."
+      ],
       "permissions": "May access authorized files or invoke host control capabilities. Browser and computer control require separate host authorization.",
       "trustNotice": "Node plugins run in the host. Catalog review and digest verification are not a permission sandbox. Installation registers and enables the plugin."
     },
@@ -61,7 +63,9 @@
       "permissions": "Reads user-selected files, directories, or local Git revisions. Does not fetch or modify repositories or comparison inputs. Evidence ZIP files may contain copies of original files.",
       "trustNotice": "Proprietary commercial software; downloading and installing do not grant usage rights. Only the thin plugin and reviewed encrypted core components are published—not private source, signing tools, release private keys, content keys, or customer licenses.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": ["Download Compare 0.5.0 offline component (new license required)"]
+      "resourceTitles": [
+        "Download Compare 0.5.0 offline component (new license required)"
+      ]
     },
     "computer-control": {
       "name": "Computer Control",
@@ -98,7 +102,9 @@
     "environment-guide": {
       "name": "Environment Guide",
       "description": "Automatically gives AI the current working directory, top-level files, supporting-source context, and usage guidance without reading file contents or automatically connecting to remote sources.",
-      "dependencies": ["Requires Aide with the native environment-guide context builder; the standalone ZIP does not include the host Go implementation."],
+      "dependencies": [
+        "Requires Aide with the native environment-guide context builder; the standalone ZIP does not include the host Go implementation."
+      ],
       "permissions": "Read-only sampling of top-level names in the current workspace and reference directories, plus enabled source metadata. Does not read content, automatically connect to remote sources, or inject source credentials.",
       "trustNotice": "Node plugins run in the host. Catalog review and digest verification are not a permission sandbox. Installation registers and enables the plugin."
     },
@@ -148,7 +154,9 @@
     "markdown-history": {
       "name": "Markdown History",
       "description": "Original-text editing, save deduplication, and snapshots of images, attachments, and draw.io resources. History is stored in Aide’s service data directory and isolated by workspace and source.",
-      "dependencies": ["Requires Aide’s native markdown_history executor and server-side Markdown history/save support; the ZIP contains neither the host executor nor history data."],
+      "dependencies": [
+        "Requires Aide’s native markdown_history executor and server-side Markdown history/save support; the ZIP contains neither the host executor nor history data."
+      ],
       "permissions": "Reads authorized Markdown history and resource snapshots. Listing history may observe changes and write server-side history records. Original edits and restoration still follow Aide’s write permissions and approvals.",
       "trustNotice": "Node plugins run in the host. Catalog review and digest verification are not a permission sandbox. Installation registers and enables the plugin."
     },
@@ -184,7 +192,9 @@
     "plugin-authoring": {
       "name": "Plugin Workshop",
       "description": "Create, inspect, and package plugins using the aide plugin protocol. Plugin and reference-management changes are first prepared as proposals for confirmation.",
-      "dependencies": ["Requires Aide’s native manage_plugins/manage_references executors; management actions follow role switches and manual confirmation."],
+      "dependencies": [
+        "Requires Aide’s native manage_plugins/manage_references executors; management actions follow role switches and manual confirmation."
+      ],
       "permissions": "Can submit file, command, or reference-management proposals to Aide; related operations use existing authorization.",
       "trustNotice": "Node plugins run in the host. Catalog review and digest verification are not a permission sandbox. Installation registers and enables the plugin."
     },
@@ -200,7 +210,9 @@
       "permissions": "Uses host source checkout/commit to write only the ppCustomer settings section of a selected writable .pp, with whole-file version checks and base PP fields preserved. Read-only sources reject saving. The .ppc handler is read-only, and exports contain only selected approved content. Licensing and protected computation are verified by the local component.",
       "trustNotice": "Proprietary commercial software; public download is neither authorization nor open source. Version 0.3.0 uses a new core, and older licenses do not automatically include this build. Contact the publisher for a matching .plicense before upgrading. Unauthorized installs remain on the activation page. Autosave writes directly to the selected .pp and requires a writable source and updated Aide.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": ["Download local licensing component"]
+      "resourceTitles": [
+        "Download local licensing component"
+      ]
     },
     "pp-leadership": {
       "name": "PPLeaderShip · Commercial",
@@ -213,7 +225,9 @@
       "permissions": "Opens multiple user-selected .pp files read-only. Management judgments and decisions are saved separately as .ppl. File opening and export use Aide host authorization.",
       "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": ["Download shared offline licensing component"]
+      "resourceTitles": [
+        "Download shared offline licensing component"
+      ]
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
@@ -226,7 +240,9 @@
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
       "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": ["Download shared offline licensing component"]
+      "resourceTitles": [
+        "Download shared offline licensing component"
+      ]
     },
     "professional-resume": {
       "name": "Professional Resume",
@@ -255,7 +271,9 @@
     "skill": {
       "name": "Skill Library",
       "description": "Find public GitHub Skills for a task, verify cached copies, and prepare them as read-only references while preserving existing reference permissions and management confirmation.",
-      "dependencies": ["Requires an Aide source build with the native skill_library executor (192b80f3 or later); uploading the ZIP alone is insufficient on older versions."],
+      "dependencies": [
+        "Requires an Aide source build with the native skill_library executor (192b80f3 or later); uploading the ZIP alone is insufficient on older versions."
+      ],
       "permissions": "Can submit file, command, or reference-management proposals to Aide; related operations use existing authorization.",
       "trustNotice": "Node plugins run in the host. Catalog review and digest verification are not a permission sandbox. Installation registers and enables the plugin."
     },
@@ -354,6 +372,16 @@
       "trustNotice": "Future paid packages will not be uploaded to the public market, Pages, or public Releases. This listing has no signing public key or purchase entry and cannot be installed. The connection layer contains no algorithm; the standalone core verifies its own runtime license but cannot guarantee protection against administrator reverse engineering or memory extraction.",
       "license": "Commercial terms to be published; existing versions and third-party rights are unchanged retroactively",
       "priceLabel": "Price to be announced"
+    },
+    "gemini-supporter": {
+      "name": "GeminiSupporter",
+      "description": "Offline USD Standard rates for official native Google Gemini endpoints; view prepaid credit in Google AI Studio.",
+      "dependencies": [
+        "Aide 0.1.19.0 RC6 can install and read this pricing catalog. Native inference and the billing shortcut require a host build with native Gemini support.",
+        "Matches exact model IDs and native Google endpoints only; compatibility URLs, proxies and unlisted aliases are not covered."
+      ],
+      "permissions": "Data only: no credentials, network calls or tools.",
+      "trustNotice": "Independent MIT plugin. Estimated costs are not an account balance. The marketplace and Release use the same ZIP."
     }
   }
 }
