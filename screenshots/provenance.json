@@ -3,6 +3,7 @@
   "sources": [
     {
       "id": "almanac",
+      "retiredFromMarket": true,
       "source": "https://github.com/skyelan1999/aide-pkg-almanac/tree/c42b56e8a384e113d5f3533e182cc04e0bb09996",
       "commit": "c42b56e8a384e113d5f3533e182cc04e0bb09996",
       "license": "MIT",
@@ -45,6 +46,7 @@
     },
     {
       "id": "lunar-calendar",
+      "retiredFromMarket": true,
       "source": "https://github.com/skyelan1999/aide-pkg-LunarCalendar/tree/983384b311ee26c51a7ac352ef0169c61e49d589",
       "commit": "983384b311ee26c51a7ac352ef0169c61e49d589",
       "license": "MIT",
