@@ -314,7 +314,7 @@
     },
     "terminal": {
       "name": "Device Terminal Workbench",
-      "description": "Persistent Shell, SSH, Telnet, TCP, UDP, and serial workbenches with TLS relay and X11. Aide can read screenshots and video frames extracted by timestamp.",
+      "description": "Persistent Shell, SSH, Telnet, TCP, UDP, and serial workbenches with TLS relay, X11 split view, and recent command output.",
       "dependencies": [
         "Aide 0.1.18.0 RC3 or newer, trusted workbench identity, private session state and sessionCopyVersion=1 host context; graphics need a host implementing workbench.viewer.protocol=1 (aide main def8df6a or later). Plugin-only updates cannot add host capabilities.",
         "Node.js 24, Linux Python 3 PTY/memfd, /bin/bash, and OpenSSH. The package includes ssh2 1.17.0, serialport 12.0.0, and runtime dependencies.",
@@ -323,7 +323,7 @@
         "Built-in graphical windows for direct and relay SSH use a session-specific X Server allocated by Aide. Remote sshd must allow X11Forwarding and provide xauth.",
         "Built-in graphical sessions need host-provided Xvfb, xauth, openbox, x11vnc and websockify in the Aide runtime image; the plugin does not install system packages. Linux is verified; macOS/Windows graphical hosts are not tested.",
         "History restoration after workspace-mapping changes requires a host containing Aide PR #939. Existing sessions and logs remain workspace-specific; plugin upgrades cannot replace an older host.",
-        "Aide versions with shared workbench windows provide standalone graphical windows. Older hosts use the original graphics entry and can display it beside the terminal if the browser blocks pop-ups.",
+        "A native standalone graphics window on Windows requires an Aide host containing PR #1032. A plugin-only upgrade does not add that host feature. The split view still requires the existing X11 viewer and Linux runtime prerequisites.",
         "X11 capture requires Pillow XCB and WebP support in the Linux Aide runtime; the official Aide image already includes them."
       ],
       "permissions": "Shell and SSH commands, SFTP transfers, TCP/UDP/serial sending, proxying, simulation, replay, and boundary-packet probing all require explicit user intent. Trusted Node plugins use the Aide runtime user’s permissions. Sensitive output or device echoes may also enter logs.",
