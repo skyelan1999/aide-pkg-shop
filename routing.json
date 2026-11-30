@@ -706,7 +706,7 @@
     {
       "id": "terminal",
       "name": "设备终端工作台",
-      "version": "1.8.10",
+      "version": "1.8.11",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -738,13 +738,13 @@
           "中继延迟",
           "终端截图",
           "X11 录屏",
-          "WebM",
-          "X11 抽帧",
-          "录像关键帧",
-          "RViz 轨迹"
+          "最近输出",
+          "最近命令输出",
+          "recent output",
+          "图形分屏"
         ],
         "extensions": [],
-        "summary": "设备终端、TLS 中继、SSH 图形窗口、X11 截图和录像。Aide 可按时间顺序读取关键帧。"
+        "summary": "设备终端、TLS 中继、SSH 图形分屏及独立窗口、最近命令输出、X11 截图和录像。"
       }
     },
     {
