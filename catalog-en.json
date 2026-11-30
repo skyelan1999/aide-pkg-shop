@@ -13,17 +13,6 @@
       "permissions": "The plugin does not store or read API keys. Provider requests and credentials are managed by the Aide host.",
       "trustNotice": "Public MIT plugin. Digests verify package integrity; they are not publisher signatures or a permission sandbox."
     },
-    "almanac": {
-      "name": "Almanac",
-      "description": "Gregorian, lunar, and traditional Chinese almanac calendars with solar terms, festivals, daily guidance, and read-only Aide queries.",
-      "dependencies": [
-        "Node.js 18+; no npm installation required; runs offline.",
-        "The workbench requires the Aide protocol 1 controlled tool bridge. Linux host/browser acceptance passed; native Windows/macOS were not tested.",
-        "Lunar and solar-term dates use the built-in pinned Hong Kong Observatory calendar for 1901–2099; conversion does not depend on Chinese lunar ICU data."
-      ],
-      "permissions": "Read-only local calendar calculations. Today is determined by the host system clock and Asia/Shanghai. No network access, workspace reads/writes, or background tasks. The workbench calls only this plugin’s two tools.",
-      "trustNotice": "Node plugins run with Aide user permissions; trusted plugins are not an OS sandbox. Almanac guidance is traditional folklore, not scientific prediction, and festivals are not official holiday schedules. Code is MIT; HKO dates are attributed under government open-data terms and are not officially certified. Distant midnight boundaries may vary by one day."
-    },
     "archive-tools": {
       "name": "Archive Tools",
       "description": "Create and safely extract ZIP, TAR, TAR.GZ, TAR.BZ2, and TAR.XZ archives in the current workspace.",
@@ -135,17 +124,6 @@
       ],
       "permissions": "Rates are calculated locally. For account queries, Aide uses the selected key from its own credential vault to communicate with official APIs. The plugin entry only declares profiles.",
       "trustNotice": "Public MIT community plugin, independent of official Moonshot products. Prices are estimates based on China list rates; actual charges are determined by billing."
-    },
-    "lunar-calendar": {
-      "name": "Lunar Calendar",
-      "description": "Offline lunar-date conversion and monthly calendar workbench based on official tables, covering 1901–2099, leap months, sexagenary cycles, zodiac signs, and source information.",
-      "dependencies": [
-        "Node.js 18+; no npm installation required; runs offline.",
-        "The workbench requires the Aide protocol 1 controlled tool bridge. Linux host/browser acceptance passed; native Windows/macOS were not tested.",
-        "Lunar and solar-term dates use the built-in pinned Hong Kong Observatory calendar for 1901–2099; conversion does not depend on Chinese lunar ICU data."
-      ],
-      "permissions": "Read-only Chinese lunar-date calculations. When no date is supplied, today is determined using Asia/Shanghai. No network access or workspace reads/writes. The clock comes from the Aide runtime.",
-      "trustNotice": "Node plugins run in the host. Catalog review and digest verification are not a permission sandbox. Installation registers and enables the plugin. Code is MIT; HKO dates are attributed under government open-data terms and are not officially certified. Distant midnight boundaries may vary by one day."
     },
     "mapcanvas": {
       "name": "MapCanvas",

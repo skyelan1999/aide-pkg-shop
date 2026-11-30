@@ -21,25 +21,6 @@
       }
     },
     {
-      "id": "almanac",
-      "name": "黄历",
-      "version": "1.1.0",
-      "distribution": "public",
-      "routing": {
-        "keywords": [
-          "almanac",
-          "黄历",
-          "农历",
-          "阴历",
-          "宜忌",
-          "节气",
-          "万年历"
-        ],
-        "extensions": [],
-        "summary": "公历、农历与传统黄历：月历、节气、节日、每日宜忌及 Aide 只读查询"
-      }
-    },
-    {
       "id": "archive-tools",
       "name": "压缩文件",
       "version": "1.0.0",
@@ -334,23 +315,6 @@
         ],
         "extensions": [],
         "summary": "为月之暗面 Kimi 提供中国区实时推理费率。配套宿主可查询所选密钥的账户余额。"
-      }
-    },
-    {
-      "id": "lunar-calendar",
-      "name": "农历日历",
-      "version": "1.1.0",
-      "distribution": "public",
-      "routing": {
-        "keywords": [
-          "lunar-calendar",
-          "农历日历",
-          "农历",
-          "阴历",
-          "节气"
-        ],
-        "extensions": [],
-        "summary": "官方历表离线农历换算与月历工作台，1901–2099年、闰月、干支生肖及来源信息"
       }
     },
     {

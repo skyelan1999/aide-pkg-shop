@@ -23,7 +23,12 @@ class PublicListingTest(unittest.TestCase):
     raw=(root/path).read_bytes()
     self.assertEqual(hashlib.sha256(raw).hexdigest(),record['sha256'])
     self.assertEqual(len(raw),record['bytes']);found.add(path)
-  self.assertEqual(found,set(expected))
+  retired={image['path'] for source in provenance['sources'] if source.get('retiredFromMarket') for image in source['images']}
+  self.assertEqual(found,set(expected)-retired)
+  for path in retired:
+   raw=(root/path).read_bytes();record=expected[path]
+   self.assertEqual(hashlib.sha256(raw).hexdigest(),record['sha256'])
+   self.assertEqual(len(raw),record['bytes'])
  def test_public_listing_survives_catalog_rebuild(self):
   item=self.listing();self.assertEqual(self.load(item),[item])
  def test_rejects_private_payloads_collisions_and_unsafe_public_paths(self):
