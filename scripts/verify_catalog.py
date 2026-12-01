@@ -17,6 +17,20 @@ def validate_private(p):
  if c.get('purchaseURL'):
   u=urlsplit(c['purchaseURL']);assert u.scheme=='https' and u.hostname and not u.username and not u.password and not u.fragment
 
+# Aide RC6 checks UTF-8 byte lengths before accepting the whole catalog.
+# Keep this gate in publishing CI, including manually edited listings.
+def validate_host_metadata(entry):
+ ident=entry['id']
+ for field,limit in {'name':160,'description':4096,'readme':32768,'permissions':4096,'trustNotice':4096,'changelog':32768}.items():
+  value=entry.get(field,'')
+  assert isinstance(value,str) and len(value.encode('utf-8'))<=limit, f'{ident}: {field} exceeds Aide host limit of {limit} UTF-8 bytes or is not text'
+ assert entry.get('name'), f'{ident}: Aide host requires a name'
+ for field,limit in {'dependencies':16,'features':16,'platforms':3,'screenshots':6}.items():
+  values=entry.get(field,[])
+  assert isinstance(values,list) and len(values)<=limit, f'{ident}: {field} exceeds Aide host limit of {limit} items or is not a list'
+ for dependency in entry.get('dependencies',[]):
+  assert isinstance(dependency,str) and len(dependency.encode('utf-8'))<=512, f'{ident}: dependency exceeds Aide host limit of 512 UTF-8 bytes or is not text'
+
 def verify_package_manifest(z, ident, version):
  names=z.namelist()
  assert len(names)==len(set(names)), 'duplicate ZIP entry'
@@ -45,6 +59,7 @@ def main():
  assert 0<len(items)<=200;seen=set();total=0
  for p in items:
   assert p['id'] not in seen;seen.add(p['id']);assert p['kind']=='plugin'
+  validate_host_metadata(p)
   validate_host_features(p)
   if p.get('distribution')=='private':
    validate_private(p)
