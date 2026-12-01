@@ -234,18 +234,6 @@
       "permissions": "Passwords decrypt only locally in the page. User-selected resumes/JDs enter Aide conversations and model providers. Temporary tasks are independently encrypted, workspace-isolated, and expire after 24 hours. Original-file saving requires host confirmation and is never submitted automatically. Manual file channels read only selected formats; saving uses host confirmation and source write locks. File passwords are never sent to models.",
       "trustNotice": "Public MIT package; no personal .pr files, passwords, or tasks are included. Static encryption does not protect text shared with a model. Schema validation does not verify factual accuracy."
     },
-    "rviz": {
-      "name": "RViz Workbench",
-      "description": "Guided preview for ROS 1/2 3D topics, TF, maps, and project URDF, with Docker onboarding and guides for connections, displays, models, and SSH.",
-      "dependencies": [
-        "Aide 0.1.17.5 RC12 or compatible source/workbench APIs, backend Node.js 18+, and browser WebGL.",
-        "The ROS environment must separately provide rosbridge, rosapi, and topic message definitions; ROS is not bundled.",
-        "SSH mode requires backend OpenSSH, configured key aliases, and known_hosts; current Aide SSH credentials are not inherited automatically.",
-        "Platform lists indicate JavaScript package installation targets. Windows/macOS typically use the Linux backend through Aide Docker; physical-device and external-robot acceptance remain incomplete."
-      ],
-      "permissions": "Connects to user-specified ROS bridges with read-only subscriptions and reads project model resources from host-authorized sources. Saving display configurations creates file proposals. SSH mode starts backend OpenSSH forwarding, accepts no page passwords, and sends no robot control.",
-      "trustNotice": "Public MIT preview plugin. Digest verification is neither a publisher signature nor a permission sandbox. Node code and connection workers run in the host environment. This is not a complete port of the original RViz."
-    },
     "skill": {
       "name": "Skill Library",
       "description": "Find public GitHub Skills for a task, verify cached copies, and prepare them as read-only references while preserving existing reference permissions and management confirmation.",
