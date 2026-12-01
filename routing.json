@@ -670,7 +670,7 @@
     {
       "id": "terminal",
       "name": "设备终端工作台",
-      "version": "1.8.12",
+      "version": "1.8.13",
       "distribution": "public",
       "routing": {
         "keywords": [
