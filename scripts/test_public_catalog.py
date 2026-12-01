@@ -1,7 +1,7 @@
 import hashlib,io,json,re,tempfile,unittest,zipfile
 from pathlib import Path
 from build_catalog import load_listings
-from verify_catalog import verify_package_manifest
+from verify_catalog import validate_host_metadata,verify_package_manifest
 
 class PublicListingTest(unittest.TestCase):
  def listing(self,**changes):
@@ -49,6 +49,15 @@ class PublicListingTest(unittest.TestCase):
   self.assertEqual(self.load(self.listing(sourceCompatibility=valid))[0]['sourceCompatibility'],valid)
   for c in [dict(valid,features=[]),dict(valid,minAideVersion='bad'),dict(valid,features=['unknown space']),dict(valid,features=['x','x'])]:
    with self.assertRaises(AssertionError):self.load(self.listing(sourceCompatibility=c))
+ def test_host_metadata_counts_utf8_bytes_not_characters(self):
+  item=self.listing(name='Terminal',readme='终'*10922+'ok')
+  validate_host_metadata(item)  # Exactly 32 KiB.
+  with self.assertRaisesRegex(AssertionError,'example: readme'):
+   validate_host_metadata(dict(item,readme=item['readme']+'x'))
+  with self.assertRaisesRegex(AssertionError,'example: dependency'):
+   validate_host_metadata(dict(item,dependencies=['终'*171]))
+  with self.assertRaisesRegex(AssertionError,'example: dependencies'):
+   validate_host_metadata(dict(item,dependencies=['a']*17))
  def test_package_manifest_accepts_only_a_flat_root_or_plugin_id_wrapper(self):
   for prefix,extra,valid in [('',None,True),('example/',None,True),('other/',None,False),('example/','outside.js',False),('example/','example/index.js/',False)]:
    buf=io.BytesIO()
