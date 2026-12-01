@@ -360,6 +360,17 @@
       ],
       "permissions": "Data only: no credentials, network calls or tools.",
       "trustNotice": "Independent MIT plugin. Estimated costs are not an account balance. The marketplace and Release use the same ZIP."
+    },
+    "calendar": {
+      "name": "Calendar",
+      "description": "Offline Gregorian, lunar and traditional almanac workbench with month views and read-only Aide queries.",
+      "dependencies": [
+        "Node.js 18+ and an Aide host supporting the protocol 1 workbench bridge.",
+        "Dates 1901–2099; today uses Asia/Shanghai. No network or API key required.",
+        "Platform labels describe compatible host targets, not completed physical-device testing on every OS."
+      ],
+      "permissions": "Offline, read-only calendar queries; no network or workspace access.",
+      "trustNotice": "Traditional almanac advice is folklore, not scientific prediction. Old Almanac and Lunar Calendar listings remain delisted. Existing installations are not automatically removed. Trusted Node plugins are not an OS sandbox."
     }
   }
 }
