@@ -292,7 +292,7 @@
     },
     "terminal": {
       "name": "Device Terminal Workbench",
-      "description": "Persistent Shell, SSH, Telnet, TCP, UDP and serial workbench with TLS relay, recent command output and per-session X11 split or standalone views.",
+      "description": "Persistent Shell, SSH, Telnet, TCP, UDP and serial workbench with TLS relay, one-click copy of recent command output, and per-session X11 split or standalone views.",
       "dependencies": [
         "Aide 0.1.18.0 RC3 or newer, trusted workbench identity, private session state and sessionCopyVersion=1 host context; graphics need a host implementing workbench.viewer.protocol=1 (aide main def8df6a or later). Plugin-only updates cannot add host capabilities.",
         "Node.js 24, Linux Python 3 PTY/memfd, /bin/bash, and OpenSSH. The package includes ssh2 1.17.0, serialport 12.0.0, and runtime dependencies.",
