@@ -1839,6 +1839,55 @@
         "extensions": [],
         "summary": "DSH workflow 能力预设：注册工作流工具与面板声明；当前未实现工作流执行或进度查询 handler。"
       }
+    },
+    {
+      "id": "calendar",
+      "kind": "plugin",
+      "distribution": "public",
+      "name": "日历",
+      "description": "离线公历、农历与传统黄历工作台，支持月历、节气、节日和 Aide 只读查询。",
+      "version": "1.0.0",
+      "author": "Skye Lan",
+      "category": "planning",
+      "icon": "planning",
+      "package": "packages/calendar/1.0.0-c68f6d410034.zip",
+      "sha256": "c68f6d410034d58a7944e8317e50572e3b5467a533a2e7230f8b0d287ba33465",
+      "bytes": 171778,
+      "minAideVersion": "0.1.18.0 RC3",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "dependencies": [
+        "Node.js 18+；支持 protocol 1 插件工作台工具桥的 Aide。",
+        "日期范围 1901–2099；今天按 Asia/Shanghai 计算，无需网络或 API Key。",
+        "平台标签表示宿主兼容目标，不代表 Windows/macOS/Linux 均已实机验收。"
+      ],
+      "permissions": "只读离线历法查询；不访问网络、不读写工作区。",
+      "trustNotice": "宜忌为传统民俗，不是科学预测；节日不等于法定放假。旧黄历和农历日历仍保持下架，不会自动卸载用户已有插件。可信 Node 插件不是系统权限沙箱。",
+      "features": [],
+      "source": "https://github.com/skyelan1999/aide-pkg-calendar/releases/tag/v1.0.0",
+      "license": "MIT",
+      "readme": "# 日历 · Calendar for Aide\n\n一个离线 Aide 插件，在同一工作台查看公历、农历与传统黄历。将原「农历日历」与「黄历」合为一个新插件，代码采用 MIT。香港天文台开放资料保留原署名及条款，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。\n\n## 安装和使用\n\n1. 从 [GitHub Releases](https://github.com/skyelan1999/aide-pkg-calendar/releases) 下载 `aide-pkg-calendar-v1.0.0.zip` 和 `SHA256SUMS`，校验后在 Aide 插件管理中导入 ZIP。\n2. 启用「日历」，点「打开工作台」。默认是农历详情，点「黄历」查看同一天的宜忌、冲煞、值神、胎神、方位等；切换不丢失日期，也不重新查询。\n3. 月历同时显示公历、农历、节气和节日，可跳转指定日期，支持今天、前后月、方向键、Home/End、PageUp/PageDown，以及窄屏和明暗主题。\n\n需要 Node.js 18+ 和支持 protocol 1 插件工作台工具桥的 Aide。无需 API Key、在线 API 或 npm 安装。旧「农历日历」与「黄历」不会被自动停用、升级或卸载，三个插件的 ID 与工具名各不相同；如果只需要新插件，可在 Aide 插件列表手动停用旧插件。\n\n## Aide 只读查询\n\n| 新工具 | 参数 | 原工具 | 返回内容 |\n| --- | --- | --- | --- |\n| `calendar_lunar_date` | `{date?}` | `get_lunar_date` | 农历年月日、闰月、农历年干支、生肖及来源 |\n| `calendar_lunar_month` | `{year?, month?}` | `get_lunar_month` | 整月农历、闰月、节气日期 |\n| `calendar_almanac_query` | `{date?}` | `almanac_query` | 农历、节日、节气与传统黄历 |\n| `calendar_almanac_month` | `{year?, month?}` | `almanac_month` | 整月公历、农历、闰月、节日及节气 |\n\n`date` 为严格的公历 `YYYY-MM-DD`；查整月时年月一起提供或一起省略。工具在 Aide 任务会话可调用；个别宿主版本的小秘工具白名单独立于插件注册，本仓库不修改宿主。\n\n## 数据口径\n\n- 支持 **1901-01-01 至 2099-12-31**，依据香港天文台离线历表。今天按 Aide 宿主时钟及 **Asia/Shanghai** 确定，不取浏览器或 SSH 设备时区。\n- 农历年、生肖于正月初一换年；黄历干支年以立春日换年。节气时刻为算法估算，若与参考节气日期跨日不一致，仅展示历表日期。远期预测在接近午夜时可能相差一天。\n- 宜忌为传统民俗资料，并非科学预测；节日不代表法定放假或调休。不提供个人八字推算。\n- 插件不访问网络、不读取或写入工作区。Aide 的受信插件机制并非操作系统沙箱，应仅安装可信来源的软件。ZIP 摘要不是作者签名。\n\n## 构建、测试和打包\n\n```sh\nnpm run build\nnpm test\npython3 scripts/package.py\n```\n\n测试包含 72,684 个公历日期逐日独立对照、闰月和节气边界、黄历与四个工具的注册和参数验证。参见 [历法审计](docs/calendar-audit.md)。安装 ZIP 只包含运行所需文件与许可声明。\n\n实际宿主验收可在专用 Aide 源码检出中运行 `AIDE_SOURCE=/path/to/disposable/aide PLAYWRIGHT_MODULE=/path/to/playwright bash scripts/verify-host.sh`。需已安装 Playwright Chromium 并先生成 ZIP；可选提供 `LUNAR_SOURCE` 与 `ALMANAC_SOURCE` 检验与原插件并存。此过程使用临时测试数据，不启动或更改日常 Aide。\n",
+      "changelog": "# Changelog\n\n## 1.0.0\n\n- 合并 Aide 的农历与黄历工作台，统一月历和所选日期，可切换农历详情或传统黄历。\n- 保留原有四种查询的结果格式，使用新的 `calendar_` 工具名前缀，支持与原插件并存。\n- 保留共用的 1901–2099 年 HKO 离线参考资料与原署名，以及 MIT lunar-javascript 的民俗表和节气时刻估算能力。\n",
+      "screenshots": [],
+      "routing": {
+        "keywords": [
+          "calendar",
+          "日历",
+          "公历",
+          "农历",
+          "阴历",
+          "黄历",
+          "节气",
+          "节日",
+          "宜忌",
+          "月历"
+        ],
+        "extensions": [],
+        "summary": "公历、农历、黄历一体的离线月历与只读查询。"
+      }
     }
   ],
   "privateListings": [
