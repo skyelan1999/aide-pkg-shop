@@ -256,9 +256,9 @@
     },
     "starlink": {
       "name": "StarLink · Knowledge Map Query",
-      "description": "StarLink 0.1.6: local/SSH knowledge-map queries within AI-visible scope, full Unicode-normalized matching, and cache invalidation; no standalone interface.",
+      "description": "Read-only indexed file, symbol, and content search with actual discovery order and paged evidence paths.",
       "dependencies": [
-        "Requires the AI-scoped knowledge-map host API in Aide 0.1.19.0 RC1; older hosts explicitly reject it.",
+        "Requires Aide 0.1.19.0 RC1 or newer with AI-scoped knowledge-map support. New journey replay and long-path display additionally require the corresponding Aide host update.",
         "Supports matching local and SSH workspace identities without receiving SSH credentials or connecting independently to remote systems.",
         "Uses Aide’s native resident-plugin protocol. If not running after first installation, start the StarLink daemon in plugin management."
       ],

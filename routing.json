@@ -557,7 +557,7 @@
     {
       "id": "starlink",
       "name": "StarLink · 星图查询",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -565,7 +565,7 @@
           "starlink · 星图查询"
         ],
         "extensions": [],
-        "summary": "StarLink 0.1.6：AI 可见范围的本地/SSH 星图查询、完整 Unicode 规范化匹配和缓存失效；无独立界面。"
+        "summary": "只读搜索工作区星图中的文件、符号和索引内容；记录真实发现顺序，支持长证据路径分页。"
       }
     },
     {
