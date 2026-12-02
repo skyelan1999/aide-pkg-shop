@@ -256,7 +256,7 @@
     },
     "starlink": {
       "name": "StarLink · Knowledge Map Query",
-      "description": "Read-only indexed file, symbol and content search; supports verified Windows drive paths under the standard /local bind and paged evidence paths.",
+      "description": "Read-only file, symbol and content search. The shared background scan can continue on cold queries without opening a separate map.",
       "dependencies": [
         "Requires Aide 0.1.19.0 RC1 or newer with AI-scoped knowledge-map support. New journey replay and long-path display additionally require the corresponding Aide host update.",
         "Supports verified local and SSH workspace identities, including Windows drive paths under the Aide host root mapped through the standard /local bind.",
