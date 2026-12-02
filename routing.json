@@ -717,7 +717,7 @@
     {
       "id": "video-preview",
       "name": "Video Preview · 视频预览",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "distribution": "public",
       "routing": {
         "keywords": [
