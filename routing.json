@@ -557,7 +557,7 @@
     {
       "id": "starlink",
       "name": "StarLink · 星图查询",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -565,7 +565,7 @@
           "starlink · 星图查询"
         ],
         "extensions": [],
-        "summary": "只读搜索工作区星图中的文件、符号和索引内容；记录真实发现顺序，支持长证据路径分页。"
+        "summary": "支持标准 /local 绑定的 Windows 盘符工作区；只读搜索当前星图中的文件、符号和索引内容，支持长证据路径分页。"
       }
     },
     {

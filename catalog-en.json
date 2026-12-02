@@ -256,10 +256,10 @@
     },
     "starlink": {
       "name": "StarLink · Knowledge Map Query",
-      "description": "Read-only indexed file, symbol, and content search with actual discovery order and paged evidence paths.",
+      "description": "Read-only indexed file, symbol and content search; supports verified Windows drive paths under the standard /local bind and paged evidence paths.",
       "dependencies": [
         "Requires Aide 0.1.19.0 RC1 or newer with AI-scoped knowledge-map support. New journey replay and long-path display additionally require the corresponding Aide host update.",
-        "Supports matching local and SSH workspace identities without receiving SSH credentials or connecting independently to remote systems.",
+        "Supports verified local and SSH workspace identities, including Windows drive paths under the Aide host root mapped through the standard /local bind.",
         "Uses Aide’s native resident-plugin protocol. If not running after first installation, start the StarLink daemon in plugin management."
       ],
       "permissions": "Read-only queries of authorized knowledge-map indexes, source summaries, and static relationships in the current workspace. The backend reads local access tokens and certificates only to call a fixed loopback HTTPS endpoint. Tokens are not returned; no files are written and no commands are executed.",

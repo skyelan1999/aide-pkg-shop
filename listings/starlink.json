@@ -3,14 +3,14 @@
   "kind": "plugin",
   "distribution": "public",
   "name": "StarLink · 星图查询",
-  "description": "只读搜索工作区星图中的文件、符号和索引内容；记录真实发现顺序，支持长证据路径分页。",
-  "version": "0.1.7",
+  "description": "支持标准 /local 绑定的 Windows 盘符工作区；只读搜索当前星图中的文件、符号和索引内容，支持长证据路径分页。",
+  "version": "0.1.8",
   "author": "skyelan1999",
   "category": "workspace",
   "icon": "workspace",
-  "package": "packages/starlink/0.1.7-2f6e6d600f6f.zip",
-  "sha256": "2f6e6d600f6f2777080057404ea81dfe19aa049bd4124c32dce5113a700748c8",
-  "bytes": 53545,
+  "package": "packages/starlink/0.1.8-f5c01a0d9e64.zip",
+  "sha256": "f5c01a0d9e6416b639bc50114aa2569ba9f4289c67a4003a8a5198befd4a8b1c",
+  "bytes": 54615,
   "minAideVersion": "0.1.19.0 RC1",
   "platforms": [
     "macos",
@@ -19,15 +19,15 @@
   ],
   "dependencies": [
     "需要 Aide 0.1.19.0 RC1 或更新且支持 AI 可见范围星图的宿主；新背景旅程回放及长路径显示另需配套 Aide 更新。",
-    "支持匹配的本地和 SSH 工作区身份，不接收 SSH 凭据或自行连接远端。",
+    "支持与宿主核验相符的本地和 SSH 工作区身份，包括 Aide 本机目录根通过标准 /local 绑定的 Windows 盘符路径。",
     "使用 Aide 原生常驻插件协议；首次安装后若未运行，在插件管理启动 StarLink 守护进程。"
   ],
   "permissions": "只读查询当前工作区已授权的星图索引、来源摘要和静态关系；后端读取本机访问令牌与证书以调用固定回环 HTTPS 接口，不回传令牌，不写文件、不执行命令。",
   "trustNotice": "Node 插件属于可信宿主代码，不是权限沙箱；索引可能不完整或为旧快照，静态关系不代表运行时执行。",
   "features": [],
-  "source": "https://github.com/skyelan1999/aide-pkg-StarLink/tree/ab0e6ae14f2fc62306d208d350f5a51950fb6d74",
+  "source": "https://github.com/skyelan1999/aide-pkg-StarLink/tree/dacd8b039b89f50e683c4fe891a75b8beb4e7a0f",
   "license": "MIT",
-  "readme": "# StarLink · 星图查询\n\n新增文件、符号和索引内容搜索；记录实际检索发现顺序，不虚构节点连边；证据路径取消全局 24 跳上限，按同一索引修订分页，每页最多 64 跳。\n\n**兼容性：** 需要 Aide 0.1.19.0 RC1 或更新且支持 AI 可见范围星图的宿主；新背景旅程回放及长路径显示另需配套 Aide 更新。\n\n在市场安装或更新并启用；若守护进程未自动启动，可从插件管理手动启动。查询只读当前工作区已授权索引，未命中不代表全文不存在；静态证据不代表运行时执行。\n\n[完整使用说明](https://github.com/skyelan1999/aide-pkg-StarLink/tree/ab0e6ae14f2fc62306d208d350f5a51950fb6d74#readme) · [安装包与校验文件](https://github.com/skyelan1999/aide-pkg-StarLink/releases/tag/v0.1.7)\n",
+  "readme": "# StarLink · 星图查询\n\n修复标准 `/local` 绑定的 Windows 盘符工作区。跨盘符、目录越界或无法核验的自定义挂载继续拒绝，不改变来源权限。\n\n需要支持 AI 可见范围星图的 Aide 0.1.19.0 RC1 或更新版本；升级主程序不会自动替换已安装的插件。\n\n[使用说明](https://github.com/skyelan1999/aide-pkg-StarLink/tree/dacd8b039b89f50e683c4fe891a75b8beb4e7a0f#readme) · [安装包与校验文件](https://github.com/skyelan1999/aide-pkg-StarLink/releases/tag/v0.1.8)\n",
   "screenshots": [],
-  "changelog": "0.1.7：新增文件、符号和索引内容搜索；记录实际检索发现顺序，不虚构节点连边；证据路径取消全局 24 跳上限，按同一索引修订分页，每页最多 64 跳。"
+  "changelog": "0.1.8：修复标准 Windows /local 绑定中的盘符绝对路径识别；无法核验的映射、越界路径及其他工作区仍拒绝。"
 }
