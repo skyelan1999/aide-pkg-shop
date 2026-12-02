@@ -3,14 +3,14 @@
   "kind": "plugin",
   "distribution": "public",
   "name": "StarLink · 星图查询",
-  "description": "支持标准 /local 绑定的 Windows 盘符工作区；只读搜索当前星图中的文件、符号和索引内容，支持长证据路径分页。",
-  "version": "0.1.8",
+  "description": "无需先打开独立星图：冷索引查询可继续后台扫描；只读搜索当前工作区的文件、符号和索引内容。",
+  "version": "0.1.9",
   "author": "skyelan1999",
   "category": "workspace",
   "icon": "workspace",
-  "package": "packages/starlink/0.1.8-f5c01a0d9e64.zip",
-  "sha256": "f5c01a0d9e6416b639bc50114aa2569ba9f4289c67a4003a8a5198befd4a8b1c",
-  "bytes": 54615,
+  "package": "packages/starlink/0.1.9-c90fce4eb406.zip",
+  "sha256": "c90fce4eb406559af5b8f76e445fccf5082598910e58a34c6e44b3816810648d",
+  "bytes": 55990,
   "minAideVersion": "0.1.19.0 RC1",
   "platforms": [
     "macos",
@@ -25,9 +25,9 @@
   "permissions": "只读查询当前工作区已授权的星图索引、来源摘要和静态关系；后端读取本机访问令牌与证书以调用固定回环 HTTPS 接口，不回传令牌，不写文件、不执行命令。",
   "trustNotice": "Node 插件属于可信宿主代码，不是权限沙箱；索引可能不完整或为旧快照，静态关系不代表运行时执行。",
   "features": [],
-  "source": "https://github.com/skyelan1999/aide-pkg-StarLink/tree/dacd8b039b89f50e683c4fe891a75b8beb4e7a0f",
+  "source": "https://github.com/skyelan1999/aide-pkg-StarLink/tree/12c16448b5234e220458934497a84957dd024d91",
   "license": "MIT",
-  "readme": "# StarLink · 星图查询\n\n修复标准 `/local` 绑定的 Windows 盘符工作区。跨盘符、目录越界或无法核验的自定义挂载继续拒绝，不改变来源权限。\n\n需要支持 AI 可见范围星图的 Aide 0.1.19.0 RC1 或更新版本；升级主程序不会自动替换已安装的插件。\n\n[使用说明](https://github.com/skyelan1999/aide-pkg-StarLink/tree/dacd8b039b89f50e683c4fe891a75b8beb4e7a0f#readme) · [安装包与校验文件](https://github.com/skyelan1999/aide-pkg-StarLink/releases/tag/v0.1.8)\n",
+  "readme": "# StarLink · 星图查询\n\n查询遇到冷索引时，使用宿主现有的后台扫描；遇到 HTTP 503 会在原工作区和原查询模式重试一次，无需先打开独立星图。权限范围和 Windows 标准 /local 绑定支持不变。\n\n需要 Aide 0.1.19.0 RC1 或更新版本。会话星图背景的持续刷新是 Aide 主程序功能，需要对应主程序更新。\n\n[使用说明](https://github.com/skyelan1999/aide-pkg-StarLink/tree/12c16448b5234e220458934497a84957dd024d91#readme) · [安装包与校验文件](https://github.com/skyelan1999/aide-pkg-StarLink/releases/tag/v0.1.9)\n",
   "screenshots": [],
-  "changelog": "0.1.8：修复标准 Windows /local 绑定中的盘符绝对路径识别；无法核验的映射、越界路径及其他工作区仍拒绝。"
+  "changelog": "0.1.9：复用宿主后台扫描恢复冷索引；HTTP 503 在相同查询范围内重试一次，正确处理空索引。"
 }
