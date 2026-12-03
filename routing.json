@@ -557,7 +557,7 @@
     {
       "id": "starlink",
       "name": "StarLink · 星图查询",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -565,7 +565,7 @@
           "starlink · 星图查询"
         ],
         "extensions": [],
-        "summary": "无需先打开独立星图：冷索引查询可继续后台扫描；只读搜索当前工作区的文件、符号和索引内容。"
+        "summary": "支持 Aide 已生效的额外本机挂载（含 Windows 盘符）；只读搜索当前工作区的文件、符号和索引内容。"
       }
     },
     {
