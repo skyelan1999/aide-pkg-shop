@@ -3,14 +3,14 @@
   "kind": "plugin",
   "distribution": "public",
   "name": "StarLink · 星图查询",
-  "description": "无需先打开独立星图：冷索引查询可继续后台扫描；只读搜索当前工作区的文件、符号和索引内容。",
-  "version": "0.1.9",
+  "description": "支持 Aide 已生效的额外本机挂载（含 Windows 盘符）；只读搜索当前工作区的文件、符号和索引内容。",
+  "version": "0.1.10",
   "author": "skyelan1999",
   "category": "workspace",
   "icon": "workspace",
-  "package": "packages/starlink/0.1.9-c90fce4eb406.zip",
-  "sha256": "c90fce4eb406559af5b8f76e445fccf5082598910e58a34c6e44b3816810648d",
-  "bytes": 55990,
+  "package": "packages/starlink/0.1.10-db379c70746f.zip",
+  "sha256": "db379c70746f8b336877545b9bc7781581edd075e16b0c4aeb6b74a0fc09f02c",
+  "bytes": 57328,
   "minAideVersion": "0.1.19.0 RC1",
   "platforms": [
     "macos",
@@ -19,15 +19,15 @@
   ],
   "dependencies": [
     "需要 Aide 0.1.19.0 RC1 或更新且支持 AI 可见范围星图的宿主；新背景旅程回放及长路径显示另需配套 Aide 更新。",
-    "支持与宿主核验相符的本地和 SSH 工作区身份，包括 Aide 本机目录根通过标准 /local 绑定的 Windows 盘符路径。",
+    "支持与宿主核验相符的本地和 SSH 工作区身份；额外挂载模式要求 Aide 支持并已激活对应本机目录。",
     "使用 Aide 原生常驻插件协议；首次安装后若未运行，在插件管理启动 StarLink 守护进程。"
   ],
   "permissions": "只读查询当前工作区已授权的星图索引、来源摘要和静态关系；后端读取本机访问令牌与证书以调用固定回环 HTTPS 接口，不回传令牌，不写文件、不执行命令。",
   "trustNotice": "Node 插件属于可信宿主代码，不是权限沙箱；索引可能不完整或为旧快照，静态关系不代表运行时执行。",
   "features": [],
-  "source": "https://github.com/skyelan1999/aide-pkg-StarLink/tree/12c16448b5234e220458934497a84957dd024d91",
+  "source": "https://github.com/skyelan1999/aide-pkg-StarLink/tree/8548b3aad7000b8353cce801fa22a2bceba741fb",
   "license": "MIT",
-  "readme": "# StarLink · 星图查询\n\n查询遇到冷索引时，使用宿主现有的后台扫描；遇到 HTTP 503 会在原工作区和原查询模式重试一次，无需先打开独立星图。权限范围和 Windows 标准 /local 绑定支持不变。\n\n需要 Aide 0.1.19.0 RC1 或更新版本。会话星图背景的持续刷新是 Aide 主程序功能，需要对应主程序更新。\n\n[使用说明](https://github.com/skyelan1999/aide-pkg-StarLink/tree/12c16448b5234e220458934497a84957dd024d91#readme) · [安装包与校验文件](https://github.com/skyelan1999/aide-pkg-StarLink/releases/tag/v0.1.9)\n",
+  "readme": "# StarLink · 星图查询\n\n在 Aide 已生效的额外本机挂载工作区（包括 Windows 盘符目录）中查询当前 AI 可见星图。未经验证、陈旧或越界的挂载路径仍会拒绝。冷索引恢复与只读权限不变。\n\n需支持 AI 可见范围星图的 Aide 0.1.19.0 RC1 或更新版本；额外挂载需宿主支持本机挂载接口。\n\n[使用说明](https://github.com/skyelan1999/aide-pkg-StarLink/tree/8548b3aad7000b8353cce801fa22a2bceba741fb#readme) · [安装包与校验文件](https://github.com/skyelan1999/aide-pkg-StarLink/releases/tag/v0.1.10)\n",
   "screenshots": [],
-  "changelog": "0.1.9：复用宿主后台扫描恢复冷索引；HTTP 503 在相同查询范围内重试一次，正确处理空索引。"
+  "changelog": "0.1.10：支持当前已生效的额外本机挂载工作区，Windows 盘符也可用；保持工作区身份和只读范围约束。"
 }
