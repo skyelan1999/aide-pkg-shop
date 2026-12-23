@@ -476,7 +476,7 @@
     {
       "id": "professional-project",
       "name": "ProfessionalProject · 商业版",
-      "version": "0.4.21",
+      "version": "0.4.22",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -487,10 +487,13 @@
           "任务甘特图",
           "人员费用",
           "采购库存",
-          "pp365"
+          "pp365",
+          "方案设计",
+          "架构图",
+          "Markdown"
         ],
         "extensions": [],
-        "summary": "项目计划、任务甘特图、人员费用、采购库存、手机采集与 pp365 远程项目。商业版，安装后需离线激活。"
+        "summary": "项目计划、方案设计、架构图、任务甘特图、采购库存与 pp365 远程项目。商业版需离线激活。"
       }
     },
     {

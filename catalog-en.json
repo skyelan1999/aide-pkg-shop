@@ -209,18 +209,17 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Project planning, staffing costs, space planning, procurement, inventory, mobile QR collaboration, and remote pp365 projects. The commercial edition uses shared offline licensing and can be installed from the market, with offline activation required before use. Contact business@sklastu.com for pricing, support, or feedback.",
+      "description": "Project planning, design schemes and architecture diagrams, staffing costs, space planning, procurement, inventory, mobile QR collaboration, and remote pp365 projects. Commercial edition requiring offline activation.",
       "dependencies": [
-        "Local shared offline licensing component 0.3.0, configured and started on first use; existing components should preserve device identity and other product cores.",
-        "macOS Apple Silicon or Linux ARM64/AMD64; Linux requires a Secret Service user session; initial setup requires Python 3.",
-        "Automatic device-code naming requires an Aide build with plugin-device-info-v1.",
-        "Remote projects require an Aide build with pp365 references and file.pp365-save. Local projects do not require pp365."
+        "Shared offline licensing component 0.3.1; configure and start on first use. Preserve device identity and other product cores.",
+        "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a Secret Service user session; initial setup requires Python 3.",
+        "Native Markdown editing and linked documents require an updated Aide. Remote projects require pp365 references and file.pp365-save."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
       "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": [
-        "Download shared offline licensing component"
+        "Download shared offline licensing component 0.3.1"
       ]
     },
     "professional-resume": {
