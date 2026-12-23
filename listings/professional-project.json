@@ -22,7 +22,7 @@
   "permissions": "项目写入与手机采集沿用宿主权限、员工配对及区域授权。",
   "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
   "license": "Proprietary · 需离线激活",
-  "readme": "# ProfessionalProject 0.4.22 · 商业版\n\n项目计划、方案设计、人员资源、费用、采购库存与手机采集协同。\n\n## 方案设计\n\n创建多个方案并查看分支来源。选择纵向、横向或自由连接架构图，打开模块的原生 Markdown 编辑页即可同步预览和跳转关联文档。应用后按项目原有流程保存。\n\n## pp365 远程项目\n\n在支持 pp365 引用的 Aide 中，打开「文件 → 引用 → 添加来源 → pp365 项目文件」，粘贴访问链接。读写授权可保存，版本冲突时保留草稿并暂停自动保存。只读项目可另存本地。\n\n## 安装与离线激活\n\n在市场安装，下载详情页的共享离线授权组件并按包内说明配置和启动。0.4.22 核心需要匹配的新授权，旧授权可继续用于旧版。更新组件前备份并保留设备身份、系统凭据和其他产品核心。\n\n从激活页导出设备申请，取得发行者签发的 .plicense 后导入。支持 macOS Apple Silicon、Linux ARM64/AMD64。报价和售后请联系 business@sklastu.com。\n\n正式发行说明：https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md\n",
+  "readme": "# ProfessionalProject 0.4.22 · 商业版\n\n项目计划、方案设计、人员资源、费用、采购库存与手机采集协同。\n\n## 方案设计\n\n创建多个方案并查看分支来源。选择纵向、横向或自由连接架构图，打开模块的原生 Markdown 编辑页即可同步预览和跳转关联文档。应用后按项目原有流程保存。\n\n## pp365 远程项目\n\n在支持 pp365 引用的 Aide 中，打开「文件 → 引用 → 添加来源 → pp365 项目文件」，粘贴访问链接。读写授权可保存，版本冲突时保留草稿并暂停自动保存。只读项目可另存本地。\n\n## 安装与离线激活\n\n在市场安装，下载详情页的共享离线授权组件并按包内说明配置和启动。0.4.22 核心需要匹配的新授权，旧授权可继续用于旧版。更新组件前备份并保留设备身份、系统凭据和其他产品核心。\n\n从激活页导出 .prequest 设备申请，取得发行者签发的 .plicense 后导入。支持 macOS Apple Silicon、Linux ARM64/AMD64。报价和售后请联系 business@sklastu.com。\n\n正式发行说明：https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md\n",
   "screenshots": [],
   "changelog": "0.4.22：新增多方案和来源分支、架构图及原生 Markdown 同步编辑，修复任务名称编辑。新版核心需匹配授权。",
   "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
