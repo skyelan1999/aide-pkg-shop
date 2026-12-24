@@ -3,7 +3,7 @@
   "kind": "plugin",
   "name": "ProfessionalProject · 商业版",
   "description": "项目计划与甘特图、方案设计、需求追溯、质量验收和项目报告。支持人员费用、采购库存、手机采集和 pp365 协作。商业版需离线激活，报价和售后请联系 business@sklastu.com。",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "author": "skyelan1999",
   "category": "planning",
   "icon": "planning",
@@ -16,15 +16,15 @@
   "dependencies": [
     "沿用 0.4.22 原生计算核心及共享离线授权组件 0.3.1。已有对应核心和有效授权的设备只需更新客户端。",
     "macOS Apple Silicon 或 Linux ARM64/AMD64；Linux 需要 Secret Service 用户会话；首次配置需要 Python 3。",
-    "插件 Skill、工作流提案、单文档按需加载和工作台复用需要支持这些功能的新版 Aide。远程协作需要 pp365 引用和 file.pp365-save，方案文档编辑需要原生 Markdown 支持。"
+    "原生方案预览需要支持 markdown.render 的新版 Aide。远程协作需要 pp365 引用和 file.pp365-save。"
   ],
   "features": [],
   "permissions": "项目写入与手机采集沿用宿主权限、员工配对及区域授权。",
   "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
   "license": "Proprietary · 需离线激活",
-  "readme": "# ProfessionalProject 0.5.6 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图与 Markdown 正文并排阅读，可打开 Aide 原生编辑页。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.6 沿用 0.4.22 计算核心。已激活该核心且授权有效的设备可仅更新客户端。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
+  "readme": "# ProfessionalProject 0.5.7 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.7 沿用 0.4.22 计算核心。已激活该核心且授权有效的设备可仅更新客户端。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
   "screenshots": [],
-  "changelog": "0.5.6 支持一次读取任务排期、备注、依赖和最近修改，长内容可按需补读。修复单文件 pp365 引用省略路径及原生 .pp 格式误判。配合新版 Aide，减少重复加载工具和重复打开工作台。",
+  "changelog": "0.5.7 的方案预览复用 Aide 原生 Markdown 和 Mermaid 渲染。架构图支持全屏、缩放及紧凑工具栏，修复工作台大参数传递。沿用 0.4.22 离线核心。",
   "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
   "routing": {
     "keywords": [
@@ -66,9 +66,9 @@
     "summary": "项目计划、任务甘特图、方案设计、需求追溯、质量验收、挣值管理、项目报告与 pp365 远程协作。商业版需离线激活。"
   },
   "activationRequired": true,
-  "package": "packages/professional-project/0.5.6-fed095596bae.zip",
-  "sha256": "fed095596baec7eabba5e4e2e1c1a466d7e19e55a1d2b7183a4ae8eb0c556c4a",
-  "bytes": 260607,
+  "package": "packages/professional-project/0.5.7-60563d723182.zip",
+  "sha256": "60563d7231824eccad47f74f6c542f4db1737fd4f4abb4dd677467703b1c002b",
+  "bytes": 250650,
   "resources": [
     {
       "title": "下载共享离线授权组件 0.3.1",
