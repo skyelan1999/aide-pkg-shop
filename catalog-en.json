@@ -209,11 +209,11 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Offline activation required.",
+      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Ask Aide for a compact schedule with task notes, dependencies and recent changes. Offline activation required.",
       "dependencies": [
         "Uses the 0.4.22 project core and shared offline component 0.3.1. Devices with that core and a valid license only need the client update.",
         "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a Secret Service user session; initial setup requires Python 3.",
-        "Plugin Skills, on-demand tools and workflow proposals require an updated Aide. Remote collaboration requires pp365 references and file.pp365-save. Design editing requires native Markdown support."
+        "Plugin Skills, workflow proposals, focused tool loading for single projects and workbench tab reuse require an updated Aide. Remote collaboration requires pp365 references and file.pp365-save. Design editing requires native Markdown support."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
       "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
