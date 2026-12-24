@@ -1132,8 +1132,8 @@
       "id": "professional-project",
       "kind": "plugin",
       "name": "ProfessionalProject · 商业版",
-      "description": "项目计划、方案设计、人员费用、空间规划、采购库存与手机扫码协同，支持 pp365 远程项目。商业版需离线激活。获取报价、售后请联系 business@sklastu.com。",
-      "version": "0.4.22",
+      "description": "项目计划与甘特图、方案设计、需求追溯、质量验收和项目报告。支持人员费用、采购库存、手机采集和 pp365 协作。商业版需离线激活，报价和售后请联系 business@sklastu.com。",
+      "version": "0.5.5",
       "author": "skyelan1999",
       "category": "planning",
       "icon": "planning",
@@ -1144,39 +1144,61 @@
         "linux"
       ],
       "dependencies": [
-        "共享离线授权组件 0.3.1，首次配置并启动，保留已有设备身份和其他产品核心。",
+        "沿用 0.4.22 原生计算核心及共享离线授权组件 0.3.1。已有对应核心和有效授权的设备只需更新客户端。",
         "macOS Apple Silicon 或 Linux ARM64/AMD64；Linux 需要 Secret Service 用户会话；首次配置需要 Python 3。",
-        "方案文档需要支持原生 Markdown 编辑与关联文档的新版 Aide；远程项目需要 pp365 引用和 file.pp365-save。"
+        "插件 Skill、按需加载和工作流提案保留需要新版 Aide。远程协作需要 pp365 引用和 file.pp365-save，方案文档编辑需要原生 Markdown 支持。"
       ],
       "features": [],
       "permissions": "项目写入与手机采集沿用宿主权限、员工配对及区域授权。",
       "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
       "license": "Proprietary · 需离线激活",
-      "readme": "# ProfessionalProject 0.4.22 · 商业版\n\n项目计划、方案设计、人员资源、费用、采购库存与手机采集协同。\n\n## 方案设计\n\n创建多个方案并查看分支来源。选择纵向、横向或自由连接架构图，打开模块的原生 Markdown 编辑页即可同步预览和跳转关联文档。应用后按项目原有流程保存。\n\n## pp365 远程项目\n\n在支持 pp365 引用的 Aide 中，打开「文件 → 引用 → 添加来源 → pp365 项目文件」，粘贴访问链接。读写授权可保存，版本冲突时保留草稿并暂停自动保存。只读项目可另存本地。\n\n## 安装与离线激活\n\n在市场安装，下载详情页的共享离线授权组件并按包内说明配置和启动。0.4.22 核心需要匹配的新授权，旧授权可继续用于旧版。更新组件前备份并保留设备身份、系统凭据和其他产品核心。\n\n从激活页导出 .prequest 设备申请，取得发行者签发的 .plicense 后导入。支持 macOS Apple Silicon、Linux ARM64/AMD64。报价和售后请联系 business@sklastu.com。\n\n正式发行说明：https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md\n",
+      "readme": "# ProfessionalProject 0.5.5 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图与 Markdown 正文并排阅读，可打开 Aide 原生编辑页。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.5 沿用 0.4.22 计算核心。已激活该核心且授权有效的设备可仅更新客户端。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
       "screenshots": [],
-      "changelog": "0.4.22：新增多方案和来源分支、架构图及原生 Markdown 同步编辑，修复任务名称编辑。新版核心需匹配授权。",
+      "changelog": "0.5.5 新增项目交付、需求追溯、签收依据和报告对比。改进任务表、方案图文阅读与引导课程，随包提供 Skill，支持 pp365 提案与回读。沿用 0.4.22 计算核心。",
       "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
       "routing": {
         "keywords": [
           "professional-project",
           "ProfessionalProject",
-          "PP",
           "项目管理",
           "任务甘特图",
           "人员费用",
           "采购库存",
+          "PP",
           "pp365",
+          "甘特图",
+          "任务排期",
+          "项目交付",
+          "需求追溯",
+          "质量验收",
+          "测试验收",
+          "项目变更",
+          "挣值管理",
+          "项目周报",
+          "项目日报",
+          "项目月报",
+          "项目计划",
           "方案设计",
           "架构图",
-          "Markdown"
+          "交付物",
+          "里程碑",
+          "项目基线",
+          "项目排期",
+          "项目复盘",
+          "项目管控",
+          "项目采购",
+          "项目库存",
+          "项目资源"
         ],
-        "extensions": [],
-        "summary": "项目计划、方案设计、架构图、任务甘特图、采购库存与 pp365 远程项目。商业版需离线激活。"
+        "extensions": [
+          ".pp"
+        ],
+        "summary": "项目计划、任务甘特图、方案设计、需求追溯、质量验收、挣值管理、项目报告与 pp365 远程协作。商业版需离线激活。"
       },
       "activationRequired": true,
-      "package": "packages/professional-project/0.4.22-e945a781aa4b.zip",
-      "sha256": "e945a781aa4b35d088fb13c955de0c377d2ed8e6766d0d4ee33ad80fc8248255",
-      "bytes": 155838,
+      "package": "packages/professional-project/0.5.5-3ecc50268f35.zip",
+      "sha256": "3ecc50268f3563ae62df3779c046516e50009d3226b01efdea09dfc187945909",
+      "bytes": 258567,
       "resources": [
         {
           "title": "下载共享离线授权组件 0.3.1",
