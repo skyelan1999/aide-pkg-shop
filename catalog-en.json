@@ -211,7 +211,7 @@
       "name": "ProfessionalProject · Commercial",
       "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Ask Aide for a compact schedule with task notes, dependencies and recent changes. Offline activation required.",
       "dependencies": [
-        "Uses the 0.4.22 project core and shared offline component 0.3.1. Devices with that core and a valid license only need the client update.",
+        "Version 0.5.10 requires its matching offline license and shared component 0.3.3.",
         "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a Secret Service user session; initial setup requires Python 3.",
         "Native design previews require an updated Aide with markdown.render. Remote collaboration requires pp365 references and file.pp365-save."
       ],
