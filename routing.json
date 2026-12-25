@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "bc60a3ec30aaff1de78e39688aebb4fbe3aa8405",
+  "sourceCommit": "9dc344ce6071a072fbe2cacc49d92f690be0fe68",
   "plugins": [
     {
       "id": "ali-bailian-supporter",
@@ -81,6 +81,28 @@
         ],
         "extensions": [],
         "summary": "独立无头 Chromium 读取实际网页正文、链接与控件，支持导航、点击、输入、滚动；可切换 Safari"
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "日历",
+      "version": "1.0.0",
+      "distribution": "public",
+      "routing": {
+        "keywords": [
+          "calendar",
+          "日历",
+          "公历",
+          "农历",
+          "阴历",
+          "黄历",
+          "节气",
+          "节日",
+          "宜忌",
+          "月历"
+        ],
+        "extensions": [],
+        "summary": "公历、农历、黄历一体的离线月历与只读查询。"
       }
     },
     {
@@ -476,7 +498,7 @@
     {
       "id": "professional-project",
       "name": "ProfessionalProject · 商业版",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -792,28 +814,6 @@
         ],
         "extensions": [],
         "summary": "DSH workflow 能力预设：注册工作流工具与面板声明；当前未实现工作流执行或进度查询 handler。"
-      }
-    },
-    {
-      "id": "calendar",
-      "name": "日历",
-      "version": "1.0.0",
-      "distribution": "public",
-      "routing": {
-        "keywords": [
-          "calendar",
-          "日历",
-          "公历",
-          "农历",
-          "阴历",
-          "黄历",
-          "节气",
-          "节日",
-          "宜忌",
-          "月历"
-        ],
-        "extensions": [],
-        "summary": "公历、农历、黄历一体的离线月历与只读查询。"
       }
     },
     {

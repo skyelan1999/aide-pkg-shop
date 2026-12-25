@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Aide 官方插件市场",
-  "sourceCommit": "bc60a3ec30aaff1de78e39688aebb4fbe3aa8405",
+  "sourceCommit": "9dc344ce6071a072fbe2cacc49d92f690be0fe68",
   "plugins": [
     {
       "id": "ali-bailian-supporter",
@@ -189,6 +189,55 @@
         ],
         "extensions": [],
         "summary": "独立无头 Chromium 读取实际网页正文、链接与控件，支持导航、点击、输入、滚动；可切换 Safari"
+      }
+    },
+    {
+      "id": "calendar",
+      "kind": "plugin",
+      "distribution": "public",
+      "name": "日历",
+      "description": "离线公历、农历与传统黄历工作台，支持月历、节气、节日和 Aide 只读查询。",
+      "version": "1.0.0",
+      "author": "Skye Lan",
+      "category": "planning",
+      "icon": "planning",
+      "package": "packages/calendar/1.0.0-c68f6d410034.zip",
+      "sha256": "c68f6d410034d58a7944e8317e50572e3b5467a533a2e7230f8b0d287ba33465",
+      "bytes": 171778,
+      "minAideVersion": "0.1.18.0 RC3",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "dependencies": [
+        "Node.js 18+；支持 protocol 1 插件工作台工具桥的 Aide。",
+        "日期范围 1901–2099；今天按 Asia/Shanghai 计算，无需网络或 API Key。",
+        "平台标签表示宿主兼容目标，不代表 Windows/macOS/Linux 均已实机验收。"
+      ],
+      "permissions": "只读离线历法查询；不访问网络、不读写工作区。",
+      "trustNotice": "宜忌为传统民俗，不是科学预测；节日不等于法定放假。旧黄历和农历日历仍保持下架，不会自动卸载用户已有插件。可信 Node 插件不是系统权限沙箱。",
+      "features": [],
+      "source": "https://github.com/skyelan1999/aide-pkg-calendar/releases/tag/v1.0.0",
+      "license": "MIT",
+      "readme": "# 日历 · Calendar for Aide\n\n一个离线 Aide 插件，在同一工作台查看公历、农历与传统黄历。将原「农历日历」与「黄历」合为一个新插件，代码采用 MIT。香港天文台开放资料保留原署名及条款，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。\n\n## 安装和使用\n\n1. 从 [GitHub Releases](https://github.com/skyelan1999/aide-pkg-calendar/releases) 下载 `aide-pkg-calendar-v1.0.0.zip` 和 `SHA256SUMS`，校验后在 Aide 插件管理中导入 ZIP。\n2. 启用「日历」，点「打开工作台」。默认是农历详情，点「黄历」查看同一天的宜忌、冲煞、值神、胎神、方位等；切换不丢失日期，也不重新查询。\n3. 月历同时显示公历、农历、节气和节日，可跳转指定日期，支持今天、前后月、方向键、Home/End、PageUp/PageDown，以及窄屏和明暗主题。\n\n需要 Node.js 18+ 和支持 protocol 1 插件工作台工具桥的 Aide。无需 API Key、在线 API 或 npm 安装。旧「农历日历」与「黄历」不会被自动停用、升级或卸载，三个插件的 ID 与工具名各不相同；如果只需要新插件，可在 Aide 插件列表手动停用旧插件。\n\n## Aide 只读查询\n\n| 新工具 | 参数 | 原工具 | 返回内容 |\n| --- | --- | --- | --- |\n| `calendar_lunar_date` | `{date?}` | `get_lunar_date` | 农历年月日、闰月、农历年干支、生肖及来源 |\n| `calendar_lunar_month` | `{year?, month?}` | `get_lunar_month` | 整月农历、闰月、节气日期 |\n| `calendar_almanac_query` | `{date?}` | `almanac_query` | 农历、节日、节气与传统黄历 |\n| `calendar_almanac_month` | `{year?, month?}` | `almanac_month` | 整月公历、农历、闰月、节日及节气 |\n\n`date` 为严格的公历 `YYYY-MM-DD`；查整月时年月一起提供或一起省略。工具在 Aide 任务会话可调用；个别宿主版本的小秘工具白名单独立于插件注册，本仓库不修改宿主。\n\n## 数据口径\n\n- 支持 **1901-01-01 至 2099-12-31**，依据香港天文台离线历表。今天按 Aide 宿主时钟及 **Asia/Shanghai** 确定，不取浏览器或 SSH 设备时区。\n- 农历年、生肖于正月初一换年；黄历干支年以立春日换年。节气时刻为算法估算，若与参考节气日期跨日不一致，仅展示历表日期。远期预测在接近午夜时可能相差一天。\n- 宜忌为传统民俗资料，并非科学预测；节日不代表法定放假或调休。不提供个人八字推算。\n- 插件不访问网络、不读取或写入工作区。Aide 的受信插件机制并非操作系统沙箱，应仅安装可信来源的软件。ZIP 摘要不是作者签名。\n\n## 构建、测试和打包\n\n```sh\nnpm run build\nnpm test\npython3 scripts/package.py\n```\n\n测试包含 72,684 个公历日期逐日独立对照、闰月和节气边界、黄历与四个工具的注册和参数验证。参见 [历法审计](docs/calendar-audit.md)。安装 ZIP 只包含运行所需文件与许可声明。\n\n实际宿主验收可在专用 Aide 源码检出中运行 `AIDE_SOURCE=/path/to/disposable/aide PLAYWRIGHT_MODULE=/path/to/playwright bash scripts/verify-host.sh`。需已安装 Playwright Chromium 并先生成 ZIP；可选提供 `LUNAR_SOURCE` 与 `ALMANAC_SOURCE` 检验与原插件并存。此过程使用临时测试数据，不启动或更改日常 Aide。\n",
+      "changelog": "# Changelog\n\n## 1.0.0\n\n- 合并 Aide 的农历与黄历工作台，统一月历和所选日期，可切换农历详情或传统黄历。\n- 保留原有四种查询的结果格式，使用新的 `calendar_` 工具名前缀，支持与原插件并存。\n- 保留共用的 1901–2099 年 HKO 离线参考资料与原署名，以及 MIT lunar-javascript 的民俗表和节气时刻估算能力。\n",
+      "screenshots": [],
+      "routing": {
+        "keywords": [
+          "calendar",
+          "日历",
+          "公历",
+          "农历",
+          "阴历",
+          "黄历",
+          "节气",
+          "节日",
+          "宜忌",
+          "月历"
+        ],
+        "extensions": [],
+        "summary": "公历、农历、黄历一体的离线月历与只读查询。"
       }
     },
     {
@@ -1133,7 +1182,7 @@
       "kind": "plugin",
       "name": "ProfessionalProject · 商业版",
       "description": "项目计划与甘特图、方案设计、需求追溯、质量验收和项目报告。支持人员费用、采购库存、手机采集和 pp365 协作。商业版需离线激活，报价和售后请联系 business@sklastu.com。",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "author": "skyelan1999",
       "category": "planning",
       "icon": "planning",
@@ -1144,17 +1193,17 @@
         "linux"
       ],
       "dependencies": [
-        "沿用 0.4.22 原生计算核心及共享离线授权组件 0.3.1。已有对应核心和有效授权的设备只需更新客户端。",
-        "macOS Apple Silicon 或 Linux ARM64/AMD64；Linux 需要 Secret Service 用户会话；首次配置需要 Python 3。",
-        "原生方案预览需要支持 markdown.render 的新版 Aide。远程协作需要 pp365 引用和 file.pp365-save。"
+        "需要支持流式文档和 pp365 引用的新版日用 Aide。",
+        "ProfessionalProject 0.5.9 加密核心需要匹配的离线授权及共享组件 0.3.2。",
+        "macOS Apple Silicon 或 Linux ARM64/AMD64；Linux 需要 Secret Service 用户会话；首次配置需要 Python 3。"
       ],
       "features": [],
       "permissions": "项目写入与手机采集沿用宿主权限、员工配对及区域授权。",
       "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
       "license": "Proprietary · 需离线激活",
-      "readme": "# ProfessionalProject 0.5.8 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。方案支持导出 Markdown ZIP、PDF、离线 HTML 和 JSON。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.8 沿用 0.4.22 计算核心。已激活该核心且授权有效的设备可仅更新客户端。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
+      "readme": "# ProfessionalProject 0.5.9 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。方案支持导出 Markdown ZIP、PDF、离线 HTML 和 JSON。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## 大型项目\n\n打开旧版 PP 时可转换并另存为 v3 流式文档，原文件保留。v3 提供记录浏览与编辑。部分传统业务页面尚未支持 v3。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.9 使用新的加密核心，旧版许可不能解密。请先备份原组件和设备身份，获取匹配的新许可。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
       "screenshots": [],
-      "changelog": "0.5.8 新增方案导出，支持 Markdown 文档包、PDF、离线 HTML 和 JSON。沿用 0.4.22 离线核心。",
+      "changelog": "0.5.9 支持旧版 PP 转换为 v3 流式文档及大型项目传输。新版核心需匹配离线授权。",
       "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
       "routing": {
         "keywords": [
@@ -1196,15 +1245,15 @@
         "summary": "项目计划、任务甘特图、方案设计、需求追溯、质量验收、挣值管理、项目报告与 pp365 远程协作。商业版需离线激活。"
       },
       "activationRequired": true,
-      "package": "packages/professional-project/0.5.8-5a750382252c.zip",
-      "sha256": "5a750382252c68b165b27d6912e734cc4ebe023f09c686745b7731464eff180e",
-      "bytes": 255374,
+      "package": "packages/professional-project/0.5.9-60075ff76ed3.zip",
+      "sha256": "60075ff76ed36c16de41758b00a9215c158ab6c6bd900c26922d095f45b59185",
+      "bytes": 272849,
       "resources": [
         {
-          "title": "下载共享离线授权组件 0.3.1",
-          "url": "https://github.com/skyelan1999/aide-commercial-downloads/releases/download/offline-components-20261223-pp-0.4.22/PrivatePlugin-offline-component-v0.3.1-20261223.zip",
-          "sha256": "e0bb35d47bb0fbbe56dfd1299b5ea07ad003b0b39e36f07fa178a16fc8729bcf",
-          "bytes": 114419157
+          "title": "下载共享离线授权组件 0.3.2",
+          "url": "https://github.com/skyelan1999/aide-commercial-downloads/releases/download/offline-components-20261225-pp-0.5.9/PrivatePlugin-offline-component-v0.3.2-20261225.zip",
+          "sha256": "e09474815504f03936aed132e03042efa50e700f931ee91562b5560ae787e01b",
+          "bytes": 113750732
         }
       ]
     },
@@ -1808,55 +1857,6 @@
         ],
         "extensions": [],
         "summary": "DSH workflow 能力预设：注册工作流工具与面板声明；当前未实现工作流执行或进度查询 handler。"
-      }
-    },
-    {
-      "id": "calendar",
-      "kind": "plugin",
-      "distribution": "public",
-      "name": "日历",
-      "description": "离线公历、农历与传统黄历工作台，支持月历、节气、节日和 Aide 只读查询。",
-      "version": "1.0.0",
-      "author": "Skye Lan",
-      "category": "planning",
-      "icon": "planning",
-      "package": "packages/calendar/1.0.0-c68f6d410034.zip",
-      "sha256": "c68f6d410034d58a7944e8317e50572e3b5467a533a2e7230f8b0d287ba33465",
-      "bytes": 171778,
-      "minAideVersion": "0.1.18.0 RC3",
-      "platforms": [
-        "windows",
-        "macos",
-        "linux"
-      ],
-      "dependencies": [
-        "Node.js 18+；支持 protocol 1 插件工作台工具桥的 Aide。",
-        "日期范围 1901–2099；今天按 Asia/Shanghai 计算，无需网络或 API Key。",
-        "平台标签表示宿主兼容目标，不代表 Windows/macOS/Linux 均已实机验收。"
-      ],
-      "permissions": "只读离线历法查询；不访问网络、不读写工作区。",
-      "trustNotice": "宜忌为传统民俗，不是科学预测；节日不等于法定放假。旧黄历和农历日历仍保持下架，不会自动卸载用户已有插件。可信 Node 插件不是系统权限沙箱。",
-      "features": [],
-      "source": "https://github.com/skyelan1999/aide-pkg-calendar/releases/tag/v1.0.0",
-      "license": "MIT",
-      "readme": "# 日历 · Calendar for Aide\n\n一个离线 Aide 插件，在同一工作台查看公历、农历与传统黄历。将原「农历日历」与「黄历」合为一个新插件，代码采用 MIT。香港天文台开放资料保留原署名及条款，详见 [第三方声明](THIRD_PARTY_NOTICES.md)。\n\n## 安装和使用\n\n1. 从 [GitHub Releases](https://github.com/skyelan1999/aide-pkg-calendar/releases) 下载 `aide-pkg-calendar-v1.0.0.zip` 和 `SHA256SUMS`，校验后在 Aide 插件管理中导入 ZIP。\n2. 启用「日历」，点「打开工作台」。默认是农历详情，点「黄历」查看同一天的宜忌、冲煞、值神、胎神、方位等；切换不丢失日期，也不重新查询。\n3. 月历同时显示公历、农历、节气和节日，可跳转指定日期，支持今天、前后月、方向键、Home/End、PageUp/PageDown，以及窄屏和明暗主题。\n\n需要 Node.js 18+ 和支持 protocol 1 插件工作台工具桥的 Aide。无需 API Key、在线 API 或 npm 安装。旧「农历日历」与「黄历」不会被自动停用、升级或卸载，三个插件的 ID 与工具名各不相同；如果只需要新插件，可在 Aide 插件列表手动停用旧插件。\n\n## Aide 只读查询\n\n| 新工具 | 参数 | 原工具 | 返回内容 |\n| --- | --- | --- | --- |\n| `calendar_lunar_date` | `{date?}` | `get_lunar_date` | 农历年月日、闰月、农历年干支、生肖及来源 |\n| `calendar_lunar_month` | `{year?, month?}` | `get_lunar_month` | 整月农历、闰月、节气日期 |\n| `calendar_almanac_query` | `{date?}` | `almanac_query` | 农历、节日、节气与传统黄历 |\n| `calendar_almanac_month` | `{year?, month?}` | `almanac_month` | 整月公历、农历、闰月、节日及节气 |\n\n`date` 为严格的公历 `YYYY-MM-DD`；查整月时年月一起提供或一起省略。工具在 Aide 任务会话可调用；个别宿主版本的小秘工具白名单独立于插件注册，本仓库不修改宿主。\n\n## 数据口径\n\n- 支持 **1901-01-01 至 2099-12-31**，依据香港天文台离线历表。今天按 Aide 宿主时钟及 **Asia/Shanghai** 确定，不取浏览器或 SSH 设备时区。\n- 农历年、生肖于正月初一换年；黄历干支年以立春日换年。节气时刻为算法估算，若与参考节气日期跨日不一致，仅展示历表日期。远期预测在接近午夜时可能相差一天。\n- 宜忌为传统民俗资料，并非科学预测；节日不代表法定放假或调休。不提供个人八字推算。\n- 插件不访问网络、不读取或写入工作区。Aide 的受信插件机制并非操作系统沙箱，应仅安装可信来源的软件。ZIP 摘要不是作者签名。\n\n## 构建、测试和打包\n\n```sh\nnpm run build\nnpm test\npython3 scripts/package.py\n```\n\n测试包含 72,684 个公历日期逐日独立对照、闰月和节气边界、黄历与四个工具的注册和参数验证。参见 [历法审计](docs/calendar-audit.md)。安装 ZIP 只包含运行所需文件与许可声明。\n\n实际宿主验收可在专用 Aide 源码检出中运行 `AIDE_SOURCE=/path/to/disposable/aide PLAYWRIGHT_MODULE=/path/to/playwright bash scripts/verify-host.sh`。需已安装 Playwright Chromium 并先生成 ZIP；可选提供 `LUNAR_SOURCE` 与 `ALMANAC_SOURCE` 检验与原插件并存。此过程使用临时测试数据，不启动或更改日常 Aide。\n",
-      "changelog": "# Changelog\n\n## 1.0.0\n\n- 合并 Aide 的农历与黄历工作台，统一月历和所选日期，可切换农历详情或传统黄历。\n- 保留原有四种查询的结果格式，使用新的 `calendar_` 工具名前缀，支持与原插件并存。\n- 保留共用的 1901–2099 年 HKO 离线参考资料与原署名，以及 MIT lunar-javascript 的民俗表和节气时刻估算能力。\n",
-      "screenshots": [],
-      "routing": {
-        "keywords": [
-          "calendar",
-          "日历",
-          "公历",
-          "农历",
-          "阴历",
-          "黄历",
-          "节气",
-          "节日",
-          "宜忌",
-          "月历"
-        ],
-        "extensions": [],
-        "summary": "公历、农历、黄历一体的离线月历与只读查询。"
       }
     }
   ],
