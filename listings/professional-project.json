@@ -3,7 +3,7 @@
   "kind": "plugin",
   "name": "ProfessionalProject · 商业版",
   "description": "项目计划与甘特图、方案设计、需求追溯、质量验收和项目报告。支持人员费用、采购库存、手机采集和 pp365 协作。商业版需离线激活，报价和售后请联系 business@sklastu.com。",
-  "version": "0.5.10",
+  "version": "0.5.12",
   "author": "skyelan1999",
   "category": "planning",
   "icon": "planning",
@@ -14,17 +14,17 @@
     "linux"
   ],
   "dependencies": [
-    "需要支持流式文档和 pp365 引用的新版日用 Aide。",
-    "ProfessionalProject 0.5.10 加密核心需要匹配的离线授权及共享组件 0.3.3。",
+    "需要支持分块文档保存和 pp365 引用的新版日用 Aide。",
+    "ProfessionalProject 0.5.12 加密核心需要匹配的离线授权及共享组件 0.3.4。",
     "macOS Apple Silicon 或 Linux ARM64/AMD64；Linux 需要 Secret Service 用户会话；首次配置需要 Python 3。"
   ],
   "features": [],
   "permissions": "项目写入与手机采集沿用宿主权限、员工配对及区域授权。",
   "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
   "license": "Proprietary · 需离线激活",
-  "readme": "# ProfessionalProject 0.5.10 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。方案支持导出 Markdown ZIP、PDF、离线 HTML 和 JSON。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## 大型项目\n\n打开旧版 PP 时可转换并另存为 v3 流式文档，原文件保留。普通工作台可打开迁移后的 v3 项目并保留 v3 保存格式。超大文件继续使用流式记录编辑器。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.10 使用新的加密核心，旧版许可不能解密。请先备份原组件和设备身份，获取匹配的新许可。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
+  "readme": "# ProfessionalProject 0.5.12 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。方案支持导出 Markdown ZIP、PDF、离线 HTML 和 JSON。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## 方案与大文件\n\n方案正文和元数据取消 1.2 MB 固定总量校验。多方案文档分块存储，保存通过新版 Aide 分块提交。发生版本冲突时保留草稿，核对外部版本后再处理。实际容量仍受系统资源和格式结构约束。\n\n## 大型项目\n\n打开旧版 PP 时可转换并另存为 v3 流式文档，原文件保留。普通工作台可打开迁移后的 v3 项目并保留 v3 保存格式。超大文件继续使用流式记录编辑器。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与离线激活\n\n升级前请先保存草稿并备份项目。0.5.12 使用新的加密核心，旧版许可不能解密。请先备份原组件和设备身份，获取匹配的新许可。\n\n首次安装请下载详情页的共享离线授权组件并按包内说明配置和启动。从激活页导出 .prequest 设备申请，取得匹配的 .plicense 后导入。更新旧组件前请备份并保留设备身份、系统凭据及其他产品核心。\n\n支持 macOS Apple Silicon、Linux ARM64 和 AMD64。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
   "screenshots": [],
-  "changelog": "0.5.10 支持普通工作台打开和保存迁移后的 v3 项目。新版核心需匹配离线授权。",
+  "changelog": "0.5.12 修复方案正文固定大小限制，支持分块保存并保留版本冲突草稿。新版核心需匹配离线授权。",
   "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
   "routing": {
     "keywords": [
@@ -66,15 +66,15 @@
     "summary": "项目计划、任务甘特图、方案设计、需求追溯、质量验收、挣值管理、项目报告与 pp365 远程协作。商业版需离线激活。"
   },
   "activationRequired": true,
-  "package": "packages/professional-project/0.5.10-b7476118be43.zip",
-  "sha256": "b7476118be43a346e86593e37179334fbbb026e2061b8e471b1c3cb7238cfd78",
-  "bytes": 275532,
+  "package": "packages/professional-project/0.5.12-8ef7c6fb9f64.zip",
+  "sha256": "8ef7c6fb9f64b68428521ece6f87dd5f3947dcc962b9f16b1fcd0420d664aa32",
+  "bytes": 276885,
   "resources": [
     {
-      "title": "下载共享离线授权组件 0.3.3",
-      "url": "https://github.com/skyelan1999/aide-commercial-downloads/releases/download/offline-components-20261225-pp-0.5.10/PrivatePlugin-offline-component-v0.3.3-20261225.zip",
-      "sha256": "bdc6f9ad81b0962e253fea27ec2ac9108abbb068bd87ac92b6139a50ce5a3df1",
-      "bytes": 113750708
+      "title": "下载共享离线授权组件 0.3.4",
+      "url": "https://github.com/skyelan1999/aide-commercial-downloads/releases/download/offline-components-20261225-pp-0.5.12/PrivatePlugin-offline-component-v0.3.4-20261225.zip",
+      "sha256": "aadd927546ac04e6290ab41c78279ae9182c18dd03862edae303919f114de1e9",
+      "bytes": 113751002
     }
   ]
 }
