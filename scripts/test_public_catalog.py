@@ -58,6 +58,27 @@ class PublicListingTest(unittest.TestCase):
    validate_host_metadata(dict(item,dependencies=['终'*171]))
   with self.assertRaisesRegex(AssertionError,'example: dependencies'):
    validate_host_metadata(dict(item,dependencies=['a']*17))
+ def test_commercial_client_has_no_private_delivery_files(self):
+  for ident in ('professional-project','pp-customer','pp-leadership'):
+   for extra in (None,'private/device.plicense','app.PPUPDATE','keys/issuer.pem','app.ppcore','dev/worker.py','pp-issuer','issuer-state.json','x-content-keys.json','connection.json'):
+    with self.subTest(ident=ident,extra=extra):
+     buf=io.BytesIO()
+     with zipfile.ZipFile(buf,'w') as z:
+      z.writestr('manifest.json',json.dumps(dict(id=ident,version='1',main='index.js',commercial=dict(offlineLicense=True,coreRequired=True))))
+      z.writestr('index.js','')
+      if extra:z.writestr(extra,'synthetic')
+     with zipfile.ZipFile(buf) as z:
+      if extra:
+       with self.assertRaisesRegex(AssertionError,'restricted client file'):verify_package_manifest(z,ident,'1')
+      else:verify_package_manifest(z,ident,'1')
+ def test_commercial_client_requires_both_flags(self):
+  for flags in ({},{'coreRequired':True},{'offlineLicense':True}):
+   buf=io.BytesIO()
+   with zipfile.ZipFile(buf,'w') as z:
+    z.writestr('manifest.json',json.dumps(dict(id='pp-customer',version='1',main='index.js',commercial=flags)))
+    z.writestr('index.js','')
+   with zipfile.ZipFile(buf) as z:
+    with self.assertRaisesRegex(AssertionError,'commercial client required'):verify_package_manifest(z,'pp-customer','1')
  def test_package_manifest_accepts_only_a_flat_root_or_plugin_id_wrapper(self):
   for prefix,extra,valid in [('',None,True),('example/',None,True),('other/',None,False),('example/','outside.js',False),('example/','example/index.js/',False)]:
    buf=io.BytesIO()

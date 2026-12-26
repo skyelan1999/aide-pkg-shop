@@ -43,7 +43,7 @@ GitHub Pages workflow 仅发布 `public/`，其中只含静态网站、目录及
 
 独立插件在所属产品仓库建立版本标签和 GitHub Release。ProfessionalProject、PPLeaderShip 和 PPCustomer 的商业版由各自的私有产品仓库管理，共享离线授权组件由组件仓库管理。市场维护版本条目、兼容信息、经审批的客户端安装包和 SHA-256。客户授权和私下交付沿用产品发布流程。
 
-客户发行说明和已公开的离线授权组件由 [商业客户端下载](https://github.com/skyelan1999/aide-commercial-downloads) 提供。产品历史版本归档在各自的私有仓库。市场继续按目录版本和 SHA-256 分发客户插件安装包。
+[ProfessionalProject](docs/professional-project.md)、[PPCustomer](docs/pp-customer.md) 和 [PPLeaderShip](docs/pp-leadership.md) 的商业客户端按版本和 SHA-256 公开分发。安装前请向发行方取得本产品的签名加密更新文件，按随附说明部署。设备申请与许可证通过私下渠道交付。不要将配套更新文件、设备资料或签发材料加入本仓库及其 Release。
 
 ## 私有付费条目
 

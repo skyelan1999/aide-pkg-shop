@@ -2,30 +2,30 @@
   "id": "pp-leadership",
   "kind": "plugin",
   "name": "PPLeaderShip · 商业版",
-  "description": "公司级多项目组合管控：打开多个 .pp，比较项目健康度、预算、风险与跨项目资源，记录战略判断和管理决策。获取报价、售后、问题反馈请联系 business@sklastu.com。",
-  "version": "0.1.3",
+  "description": "只读汇总工作区和 pp365 的多个项目，对比工期加权与任务等权进度，查看资源冲突的时间和依据，导出可供项目负责人复核的决策回执。 需配套加密文件和有效授权，获取报价与支持请联系 business@sklastu.com。",
+  "version": "0.1.5",
   "author": "skyelan1999",
   "category": "planning",
   "icon": "planning",
   "distribution": "public",
-  "minAideVersion": "0.1.19.0 RC2",
+  "minAideVersion": "0.1.19.0 RC6",
   "platforms": [
     "macos",
     "linux"
   ],
   "dependencies": [
-    "本机共享离线授权组件 0.3.0，需首次配置和启动；已有组件应保留设备身份和其他产品核心",
-    "macOS Apple Silicon 或 Linux ARM64/AMD64；Linux 需要 Secret Service 用户会话；首次配置需要 Python 3",
-    "设备码自动命名需包含 plugin-device-info-v1 的 Aide 更新构建"
+    "市场仅提供客户端。请先向发行方取得配套 .ppupdate 文件，按说明部署后再安装。",
+    "需要已连接的 Aide 授权中心。新版引用协作需要包含 Aide #1391 的构建。",
+    "支持 Apple 芯片 Mac 和 Linux ARM64、AMD64。"
   ],
   "features": [],
   "permissions": "只读打开用户选择的多个 .pp；管理判断与决策记录独立保存为 .ppl，文件打开和导出沿用 Aide 宿主授权。",
-  "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
+  "trustNotice": "商业软件，需离线激活。首次使用由发行方审核设备申请并签发许可。原设备上覆盖本次升级的有效许可可沿用，范围和到期日保持不变。",
   "license": "Proprietary · 需离线激活",
-  "readme": "# PPLeaderShip 0.1.3 · 商业版\n\n面向公司管理者的多项目组合工作台。只读打开多个 .pp，比较项目健康度、预算、风险与资源，管理判断和决策记录独立保存为 .ppl。\n\n## 安装与离线激活\n\n1. 在 Aide 市场点击安装。需要包含共享组件连接及设备码读取能力的 Aide 更新构建。\n2. 首次使用时，下载详情页提供的“共享离线授权组件”并解压到固定本地目录。macOS Apple Silicon 双击“配置Aide连接.command”选择 Aide 安装目录；Linux 执行 python3 configure-aide.py /你的/Aide安装目录。首次配置需要 Python 3。\n3. 配置只增加只读连接目录挂载，先保存工作，再停止并重新启动 Aide。随后启动组件；插件会自动连接。\n4. 打开激活页，导出设备申请，再点击 Aide 顶部“保存文件”。默认名称为 <设备码>-设备申请.prequest；旧版 Aide 或没有设备码时会明确提示备用名称。\n5. 将申请交给发行者，取得 .plicense 后导入，校验通过即可使用。签发工具兼容旧 .pprequest 申请，插件兼容旧 .pplicense 授权。有效期和指定设备以签发内容为准。\n\n已有共享组件请先停止原服务并备份安装目录，合并更新 runtime 与所需 core 文件，保留其他核心、设备身份及系统凭据，然后沿用原启动方式启动。不要重复运行组件。连接排障放在 Aide 插件卡片设置中。\n\n软件授权界面支持单独撤销当前插件的本机激活；项目和其他插件授权保留。离线撤销不影响其他设备，以后可重新导入有效授权。\n\n## 升级与验证\n\n本客户端更新沿用已有加密核心和匹配许可，不因设备申请文件名及界面更新重新签发授权。新增产品或没有对应核心授权的设备仍需发行者签发。\n\n已在 macOS Aide 实际工作台核验客户端及设备申请自动命名。共享组件使用已核对摘要的运行时与加密核心；安装配置使用虚构文件夹验证，不读取生产凭据。Linux 和客户现场未在本次发布重新验收。支持 macOS Apple Silicon、Linux ARM64/AMD64；无原生 Windows 组件，macOS 二进制未作 Developer ID 公证。\n\n获取报价、售后、问题反馈请联系 business@sklastu.com。\n\n正式发行说明：https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/pp-leadership.md\n",
+  "readme": "# PPLeaderShip 0.1.5 · 商业版\n\n只读汇总工作区和 pp365 的多个项目，对比工期加权与任务等权进度，查看资源冲突的时间和依据，导出可供项目负责人复核的决策回执。\n\n## 项目组合\n\n打开多个 `.pp`，按项目核对进度、预算、交付风险和资源日历。缺少数据时会显示未知。模拟换人或调整日期时，源项目保持只读。\n\n将管理判断独立保存为 `.ppl`。需要执行决策时，导出回执交给项目负责人，由负责人在 PP 核对来源、版本和变更范围。\n\n## 安装前准备\n\n市场只提供商业客户端。请先保存项目，保留旧版和原许可。联系发行方取得本版本对应的签名加密文件 `.ppupdate`，按随附说明放入本机授权服务的 `distribution` 目录，再安装或更新客户端。若缺少配套文件，请先保留旧版。\n\n需使用带有授权中心的 Aide。新版远程引用和受控写回功能需要包含 [Aide #1391](https://github.com/skyelan1999/aide/pull/1391) 的构建。请核对授权服务已连接，插件版本与核心版本一致。本版商业程序支持 Apple 芯片 Mac 及 Linux ARM64、AMD64。\n\n## 设备授权\n\n1. 首次使用时，从 Aide 的「插件 → 授权中心」导出设备申请 `.prequest`，通过私下渠道交给发行方审核。\n2. 收到签发的 `.plicense` 后，在申请设备上导入并重新检测。请勿在公开渠道上传申请文件或许可证。\n3. 原设备的有效授权若覆盖此次升级，可以继续使用。升级不会延长有效期或扩大授权范围。若校验失败，请保留现有授权并联系发行方。\n\n咨询与支持请联系 business@sklastu.com。",
   "screenshots": [],
-  "changelog": "0.1.3：正式开放市场下载和安装，需离线激活；设备申请自动使用 Aide 设备码并导出 <设备码>-设备申请.prequest，授权文件为 .plicense；支持单独撤销当前插件的本机激活。",
-  "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/pp-leadership.md",
+  "changelog": "0.1.5 只读汇总工作区和 pp365 的多个项目，对比工期加权与任务等权进度，查看资源冲突的时间和依据，导出可供项目负责人复核的决策回执。 安装前请先取得同版本的离线加密文件。",
+  "source": "https://github.com/skyelan1999/aide-pkg-shop/blob/main/docs/pp-leadership.md",
   "routing": {
     "keywords": [
       "pp-leadership",
@@ -34,21 +34,19 @@
       "公司战略",
       "项目组合",
       "多项目管控",
-      "跨项目资源"
+      "跨项目资源",
+      "管理决策",
+      "资源冲突",
+      "组合进度"
     ],
-    "extensions": [],
-    "summary": "只读汇总多个 .pp，比较项目健康度、预算、风险及跨项目资源，管理判断和决策独立保存为 .ppl；商业版，市场安装后需离线激活。"
+    "extensions": [
+      ".ppl"
+    ],
+    "summary": "只读汇总工作区和 pp365 的多个项目，对比工期加权与任务等权进度，查看资源冲突的时间和依据，导出可供项目负责人复核的决策回执。 商业版需离线激活。"
   },
   "activationRequired": true,
-  "package": "packages/pp-leadership/0.1.3-ab06da49b5a6.zip",
-  "sha256": "ab06da49b5a672a6be53c913c86a239823aabbc82910ad6820250e2881f39178",
-  "bytes": 34114,
-  "resources": [
-    {
-      "title": "下载共享离线授权组件",
-      "url": "https://github.com/skyelan1999/aide-commercial-downloads/releases/download/offline-components-20261115/PrivatePlugin-offline-component-v0.3.0-20261115.zip",
-      "sha256": "5efcb604e865374e38b2a3d0d253f7c6b3a7d606e83762d3f72728523be24aee",
-      "bytes": 114391483
-    }
-  ]
+  "package": "packages/pp-leadership/0.1.5-f6283b365166.zip",
+  "sha256": "f6283b3651666f2406974bb53c9254c55e613a8035853aa104f90dde4b505762",
+  "bytes": 52923,
+  "resources": []
 }

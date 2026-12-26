@@ -2,8 +2,8 @@
   "id": "professional-project",
   "kind": "plugin",
   "name": "ProfessionalProject · 商业版",
-  "description": "项目计划与甘特图、方案设计、需求追溯、质量验收和项目报告。方案可嵌入图片和文件，支持大型项目读写、人员费用、采购库存、手机采集和 pp365 协作。商业版需离线激活，报价和售后请联系 business@sklastu.com。",
-  "version": "0.5.14",
+  "description": "在同一项目里核对需求、验收、复测和签收状态。排期支持按基准日查询，管理决策回执可通过 JSON 文件导入，确认后再执行。 需配套加密文件和有效授权，获取报价与支持请联系 business@sklastu.com。",
+  "version": "0.5.15",
   "author": "skyelan1999",
   "category": "planning",
   "icon": "planning",
@@ -14,18 +14,18 @@
     "linux"
   ],
   "dependencies": [
-    "免重新授权升级需要包含 Aide #1376 的构建和已连接的托管授权服务。请先确认「插件」面板中有「授权中心」。",
-    "支持 macOS Apple Silicon、Linux ARM64 和 AMD64。Linux 需配置相应的授权服务及 Secret Service 会话。",
-    "大型项目和方案附件需要包含 Aide #1375 的宿主构建。pp365 大文件写回已在服务端 0.1.2 验证。"
+    "市场仅提供客户端。请先向发行方取得配套 .ppupdate 文件，按说明部署后再安装。",
+    "需要已连接的 Aide 授权中心。新版引用协作需要包含 Aide #1391 的构建。",
+    "支持 Apple 芯片 Mac 和 Linux ARM64、AMD64。"
   ],
   "features": [],
   "permissions": "项目写入与手机采集沿用宿主权限、员工配对及区域授权。",
-  "trustNotice": "商业专有软件，公开下载不代表免费、开源或已获得使用授权。未激活保持激活页，导入发行者签发的匹配 .plicense 后使用。发行私钥、内容密钥、签发工具及客户许可不属于市场安装包。",
+  "trustNotice": "商业软件，需离线激活。首次使用由发行方审核设备申请并签发许可。原设备上覆盖本次升级的有效许可可沿用，范围和到期日保持不变。",
   "license": "Proprietary · 需离线激活",
-  "readme": "# ProfessionalProject 0.5.14 · 商业版\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。方案支持导出 Markdown ZIP、PDF、离线 HTML 和 JSON。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## 方案附件\n\n在 Aide 原生 Markdown 编辑页插入图片或文件，应用更改后保存项目。原件随 .pp 保存。需要带附件分享方案时，请导出 Markdown 文档包。只导出方案定义 JSON 不会包含附件原件。\n\n## 在对话中使用大型项目\n\n将工作区或 pp365 引用中的 .pp 加入对话，Aide 会按需读取项目。修改前可核对来源和版本，确认提案后写入。发生版本冲突时保留草稿，核对外部版本后再处理。\n\n这些能力需要包含 [Aide #1375](https://github.com/skyelan1999/aide/pull/1375) 的宿主构建。pp365 流式读写已在服务端 0.1.2 验证。实际容量和处理速度受磁盘、内存及网络条件影响。\n\n## 大型项目\n\n打开旧版 PP 时可转换并另存为 v3 流式文档，原文件保留。普通工作台可打开迁移后的 v3 项目并保留 v3 保存格式。超大文件继续使用流式记录编辑器。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装与授权\n\n请先保存项目，打开「插件 → 授权中心」，确认托管服务已连接。此流程需要包含 [Aide #1376](https://github.com/skyelan1999/aide/pull/1376) 的宿主构建。没有授权中心的旧版宿主请先确认兼容性，保留原安装和授权。\n\n- **联网更新** 展开 ProfessionalProject，选择「检查更新」，在市场确认。Aide 会获取并校验配套核心。在原设备上，符合本次更新条件的有效许可自动沿用，授权范围和到期日保持不变。\n- **离线更新** 已接入托管服务的设备可下载离线更新包，按包内说明部署签名依赖，再安装同版本的插件 ZIP。离线更新包不能代替插件或授权文件。\n- **首次使用** 在授权中心导出 .prequest 设备申请，取得 .plicense 授权文件后导入。更换设备或授权已过期时仍需有效许可。\n\n核验失败请保留原授权，确认网络连接和组件状态后重试。报价与售后请联系 business@sklastu.com。\n\n发行说明见 https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
+  "readme": "# ProfessionalProject 0.5.15 · 商业版\n\n在同一项目里核对需求、验收、复测和签收状态。排期支持按基准日查询，管理决策回执可通过 JSON 文件导入，确认后再执行。\n\n## 开始使用\n\n从工作区、本机文件或 pp365 引用打开项目。首次体验可从「引导课程」选择练习项目，随页提示可独立开关。\n\n## 计划与交付\n\n拖动分隔线调整任务表和甘特图的宽度。方案设计支持架构图全屏、缩放和紧凑工具栏。Markdown 正文预览使用 Aide 原生渲染，也可打开原生编辑页。方案支持导出 Markdown ZIP、PDF、离线 HTML 和 JSON。通过交付概览查看进度、费用和风险变化，从需求追溯任务、实测和签收证据。阶段报告支持快照对比。\n\n## 方案附件\n\n在 Aide 原生 Markdown 编辑页插入图片或文件，应用更改后保存项目。原件随 .pp 保存。需要带附件分享方案时，请导出 Markdown 文档包。只导出方案定义 JSON 不会包含附件原件。\n\n## 在对话中使用大型项目\n\n将工作区或 pp365 引用中的 .pp 加入对话，Aide 会按需读取项目。修改前可核对来源和版本，确认提案后写入。发生版本冲突时保留草稿，核对外部版本后再处理。\n\n这些能力需要包含 [Aide #1375](https://github.com/skyelan1999/aide/pull/1375) 的宿主构建。pp365 流式读写已在服务端 0.1.2 验证。实际容量和处理速度受磁盘、内存及网络条件影响。\n\n## 大型项目\n\n打开旧版 PP 时可转换并另存为 v3 流式文档，原文件保留。普通工作台可打开迁移后的 v3 项目并保留 v3 保存格式。超大文件继续使用流式记录编辑器。\n\n## Aide 与 pp365\n\n在 Aide「项目文件 → 引用」中添加 pp365 链接，核对来源及读写权限。插件附带 Skill 和使用指南。可请 Aide 查看排期简表，核对工期、备注、依赖、完工日期和最近修改。长内容按需补读。\n\n模型提出修改后需经审批，写入后可从原引用核对结果。版本冲突时先核对差异，避免覆盖他人的更改。\n\n## 安装前准备\n\n市场只提供商业客户端。请先保存项目，保留旧版和原许可。联系发行方取得本版本对应的签名加密文件 `.ppupdate`，按随附说明放入本机授权服务的 `distribution` 目录，再安装或更新客户端。若缺少配套文件，请先保留旧版。\n\n需使用带有授权中心的 Aide。新版远程引用和受控写回功能需要包含 [Aide #1391](https://github.com/skyelan1999/aide/pull/1391) 的构建。请核对授权服务已连接，插件版本与核心版本一致。本版商业程序支持 Apple 芯片 Mac 及 Linux ARM64、AMD64。\n\n## 设备授权\n\n1. 首次使用时，从 Aide 的「插件 → 授权中心」导出设备申请 `.prequest`，通过私下渠道交给发行方审核。\n2. 收到签发的 `.plicense` 后，在申请设备上导入并重新检测。请勿在公开渠道上传申请文件或许可证。\n3. 原设备的有效授权若覆盖此次升级，可以继续使用。升级不会延长有效期或扩大授权范围。若校验失败，请保留现有授权并联系发行方。\n\n咨询与支持请联系 business@sklastu.com。",
   "screenshots": [],
-  "changelog": "0.5.14 支持通过 Aide 授权中心更新。原设备上的有效许可可沿用于本次兼容升级，到期日不变。请先保存项目并确认授权中心已连接。",
-  "source": "https://github.com/skyelan1999/aide-commercial-downloads/blob/main/docs/professional-project.md",
+  "changelog": "0.5.15 在同一项目里核对需求、验收、复测和签收状态。排期支持按基准日查询，管理决策回执可通过 JSON 文件导入，确认后再执行。 安装前请先取得同版本的离线加密文件。",
+  "source": "https://github.com/skyelan1999/aide-pkg-shop/blob/main/docs/professional-project.md",
   "routing": {
     "keywords": [
       "professional-project",
@@ -58,23 +58,17 @@
       "项目管控",
       "项目采购",
       "项目库存",
-      "项目资源"
+      "项目资源",
+      "交付验收"
     ],
     "extensions": [
       ".pp"
     ],
-    "summary": "项目计划、任务甘特图、方案设计、需求追溯、质量验收、挣值管理、项目报告与 pp365 远程协作。商业版需离线激活。"
+    "summary": "在同一项目里核对需求、验收、复测和签收状态。排期支持按基准日查询，管理决策回执可通过 JSON 文件导入，确认后再执行。 商业版需离线激活。"
   },
   "activationRequired": true,
-  "package": "packages/professional-project/0.5.14-bb481840b821.zip",
-  "sha256": "bb481840b82156178e9df048a0353f805d07f4d5bcd0bdb4ce9643adf2407684",
-  "bytes": 296280,
-  "resources": [
-    {
-      "title": "下载 PP 0.5.14 离线更新包（已接入授权中心的设备）",
-      "url": "https://github.com/skyelan1999/aide-commercial-downloads/releases/download/managed-updates/ProfessionalProject-v0.5.14-offline-update.zip",
-      "sha256": "169c0cc77ad8156e114fb34122d5d90295a11d363a3717acc9c0561bd733e28e",
-      "bytes": 34928797
-    }
-  ]
+  "package": "packages/professional-project/0.5.15-ddfa0dd7fb2b.zip",
+  "sha256": "ddfa0dd7fb2b684391fe32ff14b7ac111abb0ac741259dc3d0dac5b4fc26e172",
+  "bytes": 311329,
+  "resources": []
 }
