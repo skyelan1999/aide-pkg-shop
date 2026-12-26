@@ -209,17 +209,17 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Ask Aide for a compact schedule with task notes, dependencies and recent changes. Offline activation required.",
+      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Embed images and files in Markdown designs. Attach large .pp projects to chat for on-demand reading and approved updates. Offline activation required.",
       "dependencies": [
-        "Version 0.5.12 requires its matching offline license and shared component 0.3.4.",
+        "Version 0.5.13 requires shared offline component 0.3.5 and a license for the new encrypted core.",
         "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a Secret Service user session; initial setup requires Python 3.",
-        "Staged saves require an updated Aide with file.staged-save. Native previews use markdown.render and pp365 collaboration uses versioned references."
+        "Large project operations and embedded attachments require an Aide build including #1375. Remote streaming was verified with pp365 server 0.1.2."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
       "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": [
-        "Download shared offline licensing component 0.3.4"
+        "Download shared offline licensing component 0.3.5"
       ]
     },
     "professional-resume": {
