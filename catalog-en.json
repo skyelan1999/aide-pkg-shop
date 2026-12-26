@@ -178,9 +178,9 @@
     },
     "pp-customer": {
       "name": "PPCustomer · Commercial",
-      "description": "Preview approved customer content, write feedback to the selected writable pp365 project, and retain the approved schedule until a decision is recorded. Contact business@sklastu.com for licensing and support.",
+      "description": "Use the same File menu and collapsible sidebar as PP to track milestones, risks and deliveries. Export approved customer reports and save feedback to writable pp365 projects. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "Client only. Obtain the matching signed .ppupdate privately from the publisher before installing.",
+        "The marketplace provides only the client ZIP. Client 0.3.10 uses encrypted core 0.3.9. Before installing, privately request the signed <SHA-256>.ppupdate file from the publisher using the full SHA-256 digest of this ZIP.",
         "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
@@ -191,9 +191,9 @@
     },
     "pp-leadership": {
       "name": "PPLeaderShip · Commercial",
-      "description": "Compare duration-weighted and equal progress, inspect cross-project resource conflicts, and export decision receipts while keeping source projects read-only. Contact business@sklastu.com for licensing and support.",
+      "description": "Use the same File menu and collapsible sidebar as PP to compare progress, rank projects and review resource conflicts. Save decisions in a separate .ppl file while source projects stay read-only. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "Client only. Obtain the matching signed .ppupdate privately from the publisher before installing.",
+        "The marketplace provides only the client ZIP. Client 0.1.6 uses encrypted core 0.1.5. Before installing, privately request the signed <SHA-256>.ppupdate file from the publisher using the full SHA-256 digest of this ZIP.",
         "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
