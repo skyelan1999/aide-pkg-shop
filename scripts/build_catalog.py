@@ -3,6 +3,7 @@
 import argparse, hashlib, io, json, re, subprocess, tempfile, zipfile
 from pathlib import Path
 from routing import write as write_routing
+from bundled_package import CLIENT_LIMIT, validate_bundle_metadata
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
  'creation': [],
@@ -40,8 +41,9 @@ def load_listings(directory=ROOT/'listings'):
    assert item['kind']=='plugin' and not item.get('commerce')
    name=item['package']
    assert name.startswith('packages/'+item['id']+'/') and '..' not in Path(name).parts and '\\' not in name
-   assert re.fullmatch('[a-f0-9]{64}',item['sha256']) and 0<item['bytes']<=24*1024*1024
+   assert re.fullmatch('[a-f0-9]{64}',item['sha256']) and type(item['bytes']) is int and 0<item['bytes']<=CLIENT_LIMIT
   validate_host_features(item)
+  validate_bundle_metadata(item)
   c=item.get('sourceCompatibility')
   if c is not None:
    assert isinstance(c,dict) and re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,3}(?:[ -][A-Za-z0-9.-]+)?',c.get('minAideVersion',''))
@@ -70,7 +72,7 @@ def main():
     for name in sorted(files):
      assert '..' not in Path(name).parts and not name.startswith('/')
      info=zipfile.ZipInfo(name,(2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,files[name])
-   raw=buffer.getvalue();assert len(raw)<=24*1024*1024
+   raw=buffer.getvalue();assert len(raw)<=CLIENT_LIMIT
    digest=hashlib.sha256(raw).hexdigest();package='packages/'+ident+'/'+manifest['version']+'-'+digest[:12]+'.zip'
    dest=ROOT/package;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
    dependencies=[]
@@ -87,5 +89,5 @@ def main():
  catalog=dict(schemaVersion=1,title='Aide 官方插件市场',sourceCommit=commit,plugins=[p for p in items if p.get('distribution')!='private'],privateListings=[p for p in items if p.get('distribution')=='private'])
  write_routing(catalog)
  (ROOT/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
- print(json.dumps(dict(plugins=len(items),sourceCommit=commit,bytes=sum(x.get('bytes',0) for x in items))))
+ print(json.dumps(dict(plugins=len(items),sourceCommit=commit,bytes=sum(x.get('bytes',0)+x.get('bundledPackage',{}).get('bytes',0) for x in items))))
 if __name__=='__main__':main()

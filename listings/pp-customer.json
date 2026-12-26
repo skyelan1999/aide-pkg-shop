@@ -4,22 +4,24 @@
   "distribution": "public",
   "activationRequired": true,
   "name": "PPCustomer · 商业版",
-  "description": "沿用 PP 的文件菜单与可折叠导航，查看甘特图、跟进风险和交付。客户汇报只展示已批准内容，反馈可写回有权限的 pp365 项目。 需配套加密文件和有效授权，获取报价与支持请联系 business@sklastu.com。",
-  "version": "0.3.10",
+  "description": "沿用 PP 的文件菜单与可折叠导航，查看甘特图、跟进风险和交付。客户汇报只展示已批准内容，反馈可写回有权限的 pp365 项目。 完整安装包已含加密核心，需有效授权，获取报价与支持请联系 business@sklastu.com。",
+  "version": "0.3.11",
   "author": "skyelan1999",
   "category": "planning",
   "icon": "planning",
-  "package": "packages/pp-customer/0.3.10-b93d28dbbacc.zip",
-  "sha256": "b93d28dbbacce904a5a531f1b4d7e4d1dcc088e096abf020b50fd95b9143b477",
+  "package": "packages/pp-customer/0.3.11-c26ae04d7752.zip",
+  "sha256": "c26ae04d7752eed36e290b4ae317db35dce74b72400c8daf7d9d3b3fa8997f16",
   "bytes": 7679390,
   "minAideVersion": "0.1.19.0 RC6",
   "platforms": [
     "macos",
     "linux"
   ],
-  "features": [],
+  "features": [
+    "bundled-license-core-v1"
+  ],
   "dependencies": [
-    "市场只提供客户端。升级前请向发行方取得与本版 ZIP 摘要匹配的 .ppupdate，按说明部署。配套加密核心版本为 0.3.9。",
+    "需要支持完整商业安装包的 Aide。安装包已含签名加密核心，无需单独下载。",
     "需要已连接的 Aide 授权中心。新版引用协作需要包含 Aide #1391 的构建。",
     "支持 Apple 芯片 Mac 和 Linux ARM64、AMD64。"
   ],
@@ -27,9 +29,9 @@
   "trustNotice": "商业软件，需离线激活。首次使用由发行方审核设备申请并签发许可。原设备上覆盖本次升级的有效许可可沿用，范围和到期日保持不变。",
   "source": "https://github.com/skyelan1999/aide-pkg-shop/blob/main/docs/pp-customer.md",
   "license": "Proprietary · 需离线激活",
-  "readme": "# PPCustomer 0.3.10 · 商业版\n\n沿用 PP 的文件菜单与可折叠导航，查看甘特图、跟进风险和交付。客户汇报只展示已批准内容，反馈可写回有权限的 pp365 项目。\n\n## 客户协作\n\n从首页或左上角「文件」菜单打开工作区或 pp365 引用中的 `.pp`。左侧可切换项目进度、风险事项、沟通记录和交付确认，在「项目设置」选择客户可见范围并审批变更。排期调整获批前，客户仍看到原排期。\n\n可写项目仅更新客户设置和协作记录。若来源版本发生变化，请先核对差异。本机导入、示例和 `.ppc` 仅供预览。可从右上角「导出汇报」生成 PDF、HTML 或 Markdown。\n\n与 PP 一样，可在左下角收起导航栏，在右上角打开「引导课程」。标题栏显示当前视图，底部显示工作状态。\n\n## 安装前准备\n\n市场仅提供客户端 ZIP。PPCustomer 0.3.10 沿用 0.3.9 加密核心。请将客户端 ZIP 的完整 SHA-256 摘要私下提供给发行方，取得以该摘要命名的签名更新文件 `<SHA-256>.ppupdate`。即使核心版本相同，也要按本次 ZIP 的摘要匹配更新文件。\n\n升级前请保存项目并保留旧版及原许可。按随附说明将更新文件放入本机授权服务的 `distribution` 目录，确认 Aide 授权中心已连接，再安装客户端。缺少配套文件时请继续使用旧版。\n\n本版支持 Apple 芯片 Mac 及 Linux ARM64、AMD64。远程引用协作需要包含 [Aide #1391](https://github.com/skyelan1999/aide/pull/1391) 的构建。\n\n## 设备授权\n\n1. 首次使用时，从 Aide 的「插件 → 授权中心」导出设备申请 `.prequest`，通过私下渠道交给发行方审核。\n2. 收到签发的 `.plicense` 后，在申请设备上导入并重新检测。请勿在公开渠道上传申请文件或许可证。\n3. 原设备的有效授权若覆盖此次升级，可以继续使用。升级不会延长有效期或扩大授权范围。若校验失败，请保留现有授权并联系发行方。\n\n咨询与支持请联系 business@sklastu.com。",
+  "readme": "# PPCustomer 0.3.11 · 商业版\n\n沿用 PP 的文件菜单与可折叠导航，查看甘特图、跟进风险和交付。客户汇报只展示已批准内容，反馈可写回有权限的 pp365 项目。\n\n## 客户协作\n\n从首页或左上角「文件」菜单打开工作区或 pp365 引用中的 `.pp`。左侧可切换项目进度、风险事项、沟通记录和交付确认，在「项目设置」选择客户可见范围并审批变更。排期调整获批前，客户仍看到原排期。\n\n可写项目仅更新客户设置和协作记录。若来源版本发生变化，请先核对差异。本机导入、示例和 `.ppc` 仅供预览。可从右上角「导出汇报」生成 PDF、HTML 或 Markdown。\n\n与 PP 一样，可在左下角收起导航栏，在右上角打开「引导课程」。标题栏显示当前视图，底部显示工作状态。\n\n## 安装与升级\n\nPPCustomer 0.3.11 的完整安装包已包含签名加密核心 0.3.9。Aide 会自动校验并安装，无需另行下载或手动复制核心文件。授权中心显示的插件版本和核心版本可以不同。\n\n1. 保存项目，保留原许可。请使用支持 `bundled-license-core-v1` 的 Aide，旧版请先更新 Aide。\n2. 确认「插件 → 授权中心」显示本机服务已连接。在插件市场点击「安装」或「更新」。也可从市场网页下载完整 ZIP，通过「插件 → 上传」安装，无需解压。\n3. 在授权中心核对插件与核心状态。原设备上覆盖本次升级的有效许可会自动沿用，无需重新申请。授权范围和到期日保持不变。\n\n本版支持 Apple 芯片 Mac 及 Linux ARM64、AMD64。远程引用协作需要包含 [Aide #1391](https://github.com/skyelan1999/aide/pull/1391) 的构建。\n\n## 首次激活\n\n1. 从 Aide 的「插件 → 授权中心」导出设备申请 `.prequest`，通过私下渠道交给发行方审核。\n2. 收到签发的 `.plicense` 后，在申请设备上导入并重新检测。请勿在公开渠道上传申请文件或许可证。\n\n若核心校验失败，请保留原许可，先确认 Aide 已更新，再联系发行方。咨询与支持请联系 business@sklastu.com。",
   "screenshots": [],
-  "changelog": "0.3.10 统一文件菜单、折叠导航、标题栏、引导课程和底部状态栏。客户可见范围和审批归入「项目设置」。安装前请先取得与客户端 ZIP 摘要匹配的签名更新文件。",
+  "changelog": "0.3.11 安装和更新时自动验证随包的加密核心。原设备上覆盖本次升级的有效授权可以沿用，无需再次导入许可。旧版 Aide 请先更新宿主。",
   "routing": {
     "keywords": [
       "PPCustomer",
@@ -50,5 +52,10 @@
     ],
     "summary": "按批准范围预览客户报告。反馈可以写回有权限的 pp365 项目，切换同名文件时按来源和版本核对目标。待审批的改期保留原对客排期。 商业版需离线激活。"
   },
-  "resources": []
+  "resources": [],
+  "bundledPackage": {
+    "package": "packages/pp-customer/0.3.11-e9f5177908b1.zip",
+    "sha256": "e9f5177908b1f0fb458d5611778310c51fa10ceecc5d08eb343b36be8cd349fd",
+    "bytes": 48192389
+  }
 }

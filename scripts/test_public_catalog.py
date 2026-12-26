@@ -1,7 +1,8 @@
-import hashlib,io,json,re,tempfile,unittest,zipfile
+import base64,hashlib,io,json,re,tempfile,unittest,zipfile
 from pathlib import Path
 from build_catalog import load_listings
 from verify_catalog import validate_host_metadata,verify_package_manifest
+from bundled_package import BUNDLE_FEATURE,BUNDLE_LIMIT,CLIENT_LIMIT,verify_bundled_package
 
 class PublicListingTest(unittest.TestCase):
  def listing(self,**changes):
@@ -31,6 +32,9 @@ class PublicListingTest(unittest.TestCase):
    self.assertEqual(len(raw),record['bytes'])
  def test_public_listing_survives_catalog_rebuild(self):
   item=self.listing();self.assertEqual(self.load(item),[item])
+ def test_normal_clients_keep_size_limit_and_cannot_claim_bundled_delivery(self):
+  for change in [dict(bytes=CLIENT_LIMIT+1),dict(bytes=1.5),dict(features=[BUNDLE_FEATURE]),dict(bundledPackage={})]:
+   with self.assertRaises(AssertionError):self.load(dict(self.listing(),**change))
  def test_rejects_private_payloads_collisions_and_unsafe_public_paths(self):
   for field,value in [('distribution','private'),('package','packages/example/../../secret.zip'),('sha256','invalid'),('bytes',0),('commerce',{'status':'available'})]:
    item=self.listing();item[field]=value
@@ -90,4 +94,70 @@ class PublicListingTest(unittest.TestCase):
     if valid:verify_package_manifest(z,'example','1.0.0')
     else:
      with self.assertRaises(AssertionError):verify_package_manifest(z,'example','1.0.0')
+class BundledPackageTest(unittest.TestCase):
+ @staticmethod
+ def encoded(size):
+  return base64.urlsafe_b64encode(bytes(size)).decode().rstrip('=')
+ @staticmethod
+ def raw(value):
+  return json.dumps(value,separators=(',',':')).encode()
+ @staticmethod
+ def archive(files,compression=zipfile.ZIP_STORED):
+  buf=io.BytesIO()
+  with zipfile.ZipFile(buf,'w',compression=compression) as z:
+   for name,body in files.items():z.writestr(name,body)
+  return buf.getvalue()
+ def artifact(self,raw):
+  sha=hashlib.sha256(raw).hexdigest()
+  return dict(package=f'packages/{self.ident}/1.2.0-{sha[:12]}.zip',sha256=sha,bytes=len(raw))
+ def setUp(self):
+  self.ident='pp-customer'
+  m=dict(id=self.ident,main='index.js',version='1.2.0',commercial=dict(coreRequired=True,offlineLicense=True))
+  self.client=self.archive({'manifest.json':self.raw(m),'index.js':'module.exports = {}'})
+  self.item=dict(id=self.ident,version=m['version'],kind='plugin',distribution='public',activationRequired=True,
+                 features=[BUNDLE_FEATURE],**self.artifact(self.client))
+  bundle=dict(schema=1,product=self.ident,version='1.0.0',nonce=self.encoded(12),ciphertext=self.encoded(24))
+  pairing=dict(product=self.ident,version='1.0.0',bundleDigest=hashlib.sha256(self.raw(bundle)).hexdigest())
+  sealed=dict(**pairing,ephemeral=self.encoded(65),salt=self.encoded(32),nonce=self.encoded(12),ciphertext=self.encoded(48))
+  update=dict(**pairing,keyId='fixture',clientVersion=m['version'],clientSHA256=self.item['sha256'],recipients={'a'*64:sealed})
+  self.envelope=dict(update=update,signature=self.encoded(64),bundle=bundle)
+ def package(self,compression=zipfile.ZIP_STORED,**files):
+  entries={'client.zip':self.client,'core.ppupdate':self.raw(self.envelope)}
+  entries.update(files)
+  raw=self.archive(entries,compression)
+  self.item['bundledPackage']=self.artifact(raw)
+  return raw
+ def test_catalog_keeps_standalone_client_and_allows_signed_delivery_metadata(self):
+  raw=self.package()
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/'bundle.json';p.write_text(json.dumps(self.item))
+   self.assertEqual(load_listings(Path(d)),[self.item])
+   for bad in [dict(features=[]),dict(activationRequired=False),dict(id='other'),dict(distribution='private')]:
+    p.write_text(json.dumps(dict(self.item,**bad)))
+    with self.assertRaises(AssertionError):load_listings(Path(d))
+  verify_bundled_package(raw,self.item,self.client)
+ def test_rejects_bundle_metadata_mismatch_and_oversize(self):
+  raw=self.package()
+  for change in [dict(package='packages/../test.zip'),dict(bytes=BUNDLE_LIMIT+1),dict(bytes=len(raw)-1),
+                 dict(sha256='0'*64),dict(extra='file')]:
+   bad=dict(self.item,bundledPackage=dict(self.item['bundledPackage'],**change))
+   with self.assertRaises(AssertionError):verify_bundled_package(raw,bad,self.client)
+  with self.assertRaises(AssertionError):verify_bundled_package(raw[:-1]+b'x',self.item,self.client)
+ def test_rejects_extra_members_compressed_delivery_and_different_client(self):
+  for args in [{'nested/state.json':'{}'},{'client.zip':self.client+b'x'},{'compression':zipfile.ZIP_DEFLATED}]:
+   raw=self.package(**args)
+   with self.assertRaises(AssertionError):verify_bundled_package(raw,self.item,self.client)
+  raw=self.package()+b'unindexed'
+  self.item['bundledPackage']=self.artifact(raw)
+  with self.assertRaises(AssertionError):verify_bundled_package(raw,self.item,self.client)
+ def test_rejects_mismatched_and_unexpected_envelope_fields(self):
+  for field,change in [('update',dict(clientSHA256='0'*64)),('update',dict(product='pp-leadership')),
+                       ('update',dict(clientVersion='1.2.1')),('bundle',dict(version='0.9.0')),
+                       ('bundle',dict(ciphertext=self.encoded(25))),('update',dict(recipients={'user':{}})),
+                       ('update',dict(license='unexpected')),(None,dict(secret='unexpected')),(None,dict(signature=''))]:
+   doc=json.loads(self.raw(self.envelope))
+   (doc[field] if field else doc).update(change)
+   raw=self.package(**{'core.ppupdate':self.raw(doc)})
+   with self.assertRaises(AssertionError):verify_bundled_package(raw,self.item,self.client)
+
 if __name__=='__main__':unittest.main()

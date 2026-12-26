@@ -456,7 +456,7 @@
     {
       "id": "pp-customer",
       "name": "PPCustomer · 商业版",
-      "version": "0.3.10",
+      "version": "0.3.11",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -482,7 +482,7 @@
     {
       "id": "pp-leadership",
       "name": "PPLeaderShip · 商业版",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -506,7 +506,7 @@
     {
       "id": "professional-project",
       "name": "ProfessionalProject · 商业版",
-      "version": "0.5.15",
+      "version": "0.5.16",
       "distribution": "public",
       "routing": {
         "keywords": [

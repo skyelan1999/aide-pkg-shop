@@ -5,10 +5,11 @@ from urllib.parse import urlsplit
 from pathlib import Path
 from routing import build_index,metadata
 from build_catalog import RETIRED_PLUGIN_IDS,load_listings,validate_host_features
+from bundled_package import CLIENT_LIMIT, COMMERCIAL_CLIENT_IDS, validate_bundle_metadata, verify_bundled_package
 ROOT=Path(__file__).resolve().parents[1]
 def validate_private(p):
  assert p.get('distribution')=='private'
- assert not any(p.get(k) for k in ('package','sha256','bytes'))
+ assert not any(p.get(k) for k in ('package','sha256','bytes')) and 'bundledPackage' not in p
  assert not (ROOT/'packages'/p['id']).exists(), 'private packages must never enter the public repository'
  c=p['commerce'];assert c['status'] in ('coming_soon','available') and c['model']=='perpetual-major'
  assert len(c.get('publicKeys',{}))<=8
@@ -31,7 +32,6 @@ def validate_host_metadata(entry):
  for dependency in entry.get('dependencies',[]):
   assert isinstance(dependency,str) and len(dependency.encode('utf-8'))<=512, f'{ident}: dependency exceeds Aide host limit of 512 UTF-8 bytes or is not text'
 
-COMMERCIAL_CLIENT_IDS = {'professional-project', 'pp-customer', 'pp-leadership'}
 PRIVATE_SUFFIXES = ('.ppupdate', '.ppcore', '.prequest', '.pprequest', '.plicense', '.pem', '.key', '.license.json')
 
 def verify_package_manifest(z, ident, version):
@@ -46,16 +46,19 @@ def verify_package_manifest(z, ident, version):
  if ident in COMMERCIAL_CLIENT_IDS:
   flags=m.get('commercial',{})
   assert flags.get('offlineLicense') is True and flags.get('coreRequired') is True, 'commercial client required'
+  assert not z.comment, 'commercial ZIP must not contain a comment'
   for member in names:
    rel=member[len(prefix):].lower()
    assert not rel.endswith(PRIVATE_SUFFIXES+('.go','.py','.pyc','.map','.exe','.pp','.zip')), 'restricted client file: '+rel
    assert Path(rel).name not in {'issuer-state.json','pp-issuer','pp-worker','connection.json'}, 'restricted client file: '+rel
    assert not rel.endswith('content-keys.json'), 'restricted client file: '+rel
+   assert not z.getinfo(member).comment and b'PRIVATE KEY-----' not in z.read(member), 'restricted client content'
  entry=m['main']
  assert isinstance(entry,str) and entry and not entry.startswith('/') and '\\' not in entry and '..' not in Path(entry).parts
  assert prefix+entry in names and not z.getinfo(prefix+entry).is_dir(), 'plugin entrypoint missing'
 
 def main():
+ if not __debug__:raise RuntimeError('Catalog verification requires Python assertions')
  d=json.loads((ROOT/'catalog.json').read_text());assert d['schemaVersion']==1
  assert all(p.get('routing') is not None for p in d['plugins']+d.get('privateListings',[])), 'routing metadata missing; run python3 scripts/routing.py'
  assert json.loads((ROOT/'routing.json').read_text())==build_index(d), 'routing index stale; run python3 scripts/routing.py'
@@ -72,22 +75,31 @@ def main():
   assert p['id'] not in seen;seen.add(p['id']);assert p['kind']=='plugin'
   validate_host_metadata(p)
   validate_host_features(p)
+  validate_bundle_metadata(p)
   if p.get('distribution')=='private':
    validate_private(p)
    continue
   assert p.get('distribution','public')=='public' and not p.get('commerce')
   name=p['package'];assert name.startswith('packages/'+p['id']+'/') and '..' not in Path(name).parts and '\\' not in name
-  raw=(ROOT/name).read_bytes();assert len(raw)==p['bytes'] and len(raw)<=24*1024*1024
+  path=ROOT/name
+  assert not path.is_symlink() and 0<path.stat().st_size==p['bytes']<=CLIENT_LIMIT
+  raw=path.read_bytes();assert len(raw)==p['bytes']
   assert hashlib.sha256(raw).hexdigest()==p['sha256']
   with zipfile.ZipFile(io.BytesIO(raw)) as z:
-   assert z.testzip() is None and len(z.infolist())<=256
+   assert len(z.infolist())<=256
    expanded=0
    for entry in z.infolist():
     assert not entry.filename.startswith('/') and '..' not in Path(entry.filename).parts and not stat.S_ISLNK(entry.external_attr>>16)
+    assert entry.orig_filename==entry.filename and '\\' not in entry.filename and not entry.flag_bits&1
     expanded+=entry.file_size
-   assert expanded<=64*1024*1024
+   assert expanded<=64*1024*1024 and z.testzip() is None
    verify_package_manifest(z,p['id'],p['version'])
   total+=len(raw)
+  if 'bundledPackage' in p:
+   bundle=p['bundledPackage'];path=ROOT/bundle['package']
+   assert not path.is_symlink() and path.stat().st_size==bundle['bytes']
+   verify_bundled_package(path.read_bytes(),p,raw)
+   total+=bundle['bytes']
  private_ids=[p['id'].lower() for p in items if p.get('distribution')=='private']
  english=json.loads((ROOT/'catalog-en.json').read_text());assert english['schemaVersion']==1 and isinstance(english['plugins'],dict)
  assert set(english['plugins'])==seen, 'English catalog must cover exactly the published listing IDs'
@@ -110,7 +122,10 @@ def main():
  shutil.copyfile(ROOT/'en/index.html',out/'en/index.html')
  for p in items:
   if p.get('distribution')=='private':continue
-  target=out/p['package'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/p['package'],target)
+  for artifact in (p,p.get('bundledPackage')):
+   if artifact:
+    target=out/artifact['package'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/artifact['package'],target)
+    assert hashlib.sha256(target.read_bytes()).hexdigest()==artifact['sha256']
  (out/'.nojekyll').write_text('')
  print(f'PASS {len(seen)} listings, {len(seen)-len(private_ids)} public packages, {len(private_ids)} private listings, {total} public bytes; public site assembled')
 if __name__=='__main__':main()
