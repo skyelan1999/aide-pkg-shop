@@ -180,12 +180,12 @@
       "name": "PPCustomer · Commercial",
       "description": "Use the same File menu and collapsible sidebar as PP to track milestones, risks and deliveries. Export approved customer reports and save feedback to writable pp365 projects. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The marketplace provides only the client ZIP. Client 0.3.10 uses encrypted core 0.3.9. Before installing, privately request the signed <SHA-256>.ppupdate file from the publisher using the full SHA-256 digest of this ZIP.",
-        "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
+        "The PPCustomer 0.3.11 ZIP includes signed, encrypted core 0.3.9. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Read the selected project and update customer settings and feedback on permitted writable sources. Customer exports contain approved content only.",
-      "trustNotice": "Offline activation required. Send the .prequest privately to the publisher for review and import the issued .plicense on that device. Covered licenses keep their existing scope and expiry.",
+      "trustNotice": "For first activation, send the .prequest privately to the publisher for review, then import the issued .plicense on the requesting device. An existing valid license covering this update on the same device is reused automatically with the same scope and expiry.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": []
     },
@@ -193,12 +193,12 @@
       "name": "PPLeaderShip · Commercial",
       "description": "Use the same File menu and collapsible sidebar as PP to compare progress, rank projects and review resource conflicts. Save decisions in a separate .ppl file while source projects stay read-only. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The marketplace provides only the client ZIP. Client 0.1.6 uses encrypted core 0.1.5. Before installing, privately request the signed <SHA-256>.ppupdate file from the publisher using the full SHA-256 digest of this ZIP.",
-        "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
+        "The PPLeaderShip 0.1.7 ZIP includes signed, encrypted core 0.1.5. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Opens multiple user-selected .pp files read-only. Management judgments and decisions are saved separately as .ppl. File opening and export use Aide host authorization.",
-      "trustNotice": "Offline activation required. Send the .prequest privately to the publisher for review and import the issued .plicense on that device. Covered licenses keep their existing scope and expiry.",
+      "trustNotice": "For first activation, send the .prequest privately to the publisher for review, then import the issued .plicense on the requesting device. An existing valid license covering this update on the same device is reused automatically with the same scope and expiry.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": []
     },
@@ -206,12 +206,12 @@
       "name": "ProfessionalProject · Commercial",
       "description": "Review delivery blockers and retests, check schedules against a reference date, and review decision receipts before applying changes. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "Client only. Obtain the matching signed .ppupdate privately from the publisher before installing.",
-        "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
+        "The ProfessionalProject 0.5.16 ZIP includes signed, encrypted core 0.5.15. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
-      "trustNotice": "Offline activation required. Send the .prequest privately to the publisher for review and import the issued .plicense on that device. Covered licenses keep their existing scope and expiry.",
+      "trustNotice": "For first activation, send the .prequest privately to the publisher for review, then import the issued .plicense on the requesting device. An existing valid license covering this update on the same device is reused automatically with the same scope and expiry.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": []
     },
