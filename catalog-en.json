@@ -209,17 +209,17 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Embed images and files in Markdown designs. Attach large .pp projects to chat for on-demand reading and approved updates. Offline activation required.",
+      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Embed images and files in Markdown designs. Attach large .pp projects to chat for on-demand reading and approved updates. Initial activation required. Eligible licenses remain valid on the same device when updating through License Center.",
       "dependencies": [
-        "Version 0.5.13 requires shared offline component 0.3.5 and a license for the new encrypted core.",
-        "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a Secret Service user session; initial setup requires Python 3.",
+        "Updating without reactivation requires an Aide build with #1376 and a connected managed licensing service. Check for License Center in the Plugins panel before updating.",
+        "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a configured licensing service and a Secret Service session.",
         "Large project operations and embedded attachments require an Aide build including #1375. Remote streaming was verified with pp365 server 0.1.2."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
       "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": [
-        "Download shared offline licensing component 0.3.5"
+        "PP 0.5.14 offline update for devices using License Center"
       ]
     },
     "professional-resume": {
