@@ -31,6 +31,9 @@ def validate_host_metadata(entry):
  for dependency in entry.get('dependencies',[]):
   assert isinstance(dependency,str) and len(dependency.encode('utf-8'))<=512, f'{ident}: dependency exceeds Aide host limit of 512 UTF-8 bytes or is not text'
 
+COMMERCIAL_CLIENT_IDS = {'professional-project', 'pp-customer', 'pp-leadership'}
+PRIVATE_SUFFIXES = ('.ppupdate', '.ppcore', '.prequest', '.pprequest', '.plicense', '.pem', '.key', '.license.json')
+
 def verify_package_manifest(z, ident, version):
  names=z.namelist()
  assert len(names)==len(set(names)), 'duplicate ZIP entry'
@@ -40,6 +43,14 @@ def verify_package_manifest(z, ident, version):
   assert prefix+'manifest.json' in names and all(n.startswith(prefix) for n in names), 'ZIP must have a flat root or a single plugin-ID wrapper'
  m=json.loads(z.read(prefix+'manifest.json'))
  assert m['id']==ident and m['version']==version
+ if ident in COMMERCIAL_CLIENT_IDS:
+  flags=m.get('commercial',{})
+  assert flags.get('offlineLicense') is True and flags.get('coreRequired') is True, 'commercial client required'
+  for member in names:
+   rel=member[len(prefix):].lower()
+   assert not rel.endswith(PRIVATE_SUFFIXES+('.go','.py','.pyc','.map','.exe','.pp','.zip')), 'restricted client file: '+rel
+   assert Path(rel).name not in {'issuer-state.json','pp-issuer','pp-worker','connection.json'}, 'restricted client file: '+rel
+   assert not rel.endswith('content-keys.json'), 'restricted client file: '+rel
  entry=m['main']
  assert isinstance(entry,str) and entry and not entry.startswith('/') and '\\' not in entry and '..' not in Path(entry).parts
  assert prefix+entry in names and not z.getinfo(prefix+entry).is_dir(), 'plugin entrypoint missing'
@@ -88,7 +99,7 @@ def main():
   if 'resourceTitles' in text:assert isinstance(text['resourceTitles'],list) and all(isinstance(x,str) for x in text['resourceTitles'])
  for name in subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0'):
   lower=name.lower()
-  assert not lower.endswith(('.pem','.key','.license.json')), 'private keys/customer licenses must not enter marketplace: '+name
+  assert not lower.endswith(PRIVATE_SUFFIXES), 'private keys/customer licenses must not enter marketplace: '+name
   assert not (lower.endswith('.zip') and any(ident in lower for ident in private_ids)), 'private ZIP must not enter public repository: '+name
  out=ROOT/'public';out.mkdir(exist_ok=True)
  # Generated output only: remove stale package copies before publishing a new catalog.

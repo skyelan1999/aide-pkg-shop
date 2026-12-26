@@ -178,49 +178,42 @@
     },
     "pp-customer": {
       "name": "PPCustomer · Commercial",
-      "description": "Customer milestone Gantt charts and schedule approvals with automatic .pp saving, PDF/HTML/Markdown project reports, and read-only .ppc previews. Starts with a blank home page. Contact business@sklastu.com for pricing, support, or feedback.",
+      "description": "Preview approved customer content, write feedback to the selected writable pp365 project, and retain the approved schedule until a decision is recorded. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "Local shared offline licensing component 0.3.0, configured and started separately on first use; upgrading to a new core requires a newly authorized build.",
-        "Requires an updated Aide with source checkout/commit write-back; verified against the current 0.1.19.0 RC2 source build.",
-        "macOS Apple Silicon or Linux ARM64/AMD64; Linux requires a Secret Service user session; initial setup requires Python 3.",
-        "Automatic device-code naming requires an Aide build with plugin-device-info-v1; older hosts retain fallback names and guidance."
+        "Client only. Obtain the matching signed .ppupdate privately from the publisher before installing.",
+        "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
+        "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
-      "permissions": "Uses host source checkout/commit to write only the ppCustomer settings section of a selected writable .pp, with whole-file version checks and base PP fields preserved. Read-only sources reject saving. The .ppc handler is read-only, and exports contain only selected approved content. Licensing and protected computation are verified by the local component.",
-      "trustNotice": "Proprietary commercial software; public download is neither authorization nor open source. Version 0.3.0 uses a new core, and older licenses do not automatically include this build. Contact the publisher for a matching .plicense before upgrading. Unauthorized installs remain on the activation page. Autosave writes directly to the selected .pp and requires a writable source and updated Aide.",
+      "permissions": "Read the selected project and update customer settings and feedback on permitted writable sources. Customer exports contain approved content only.",
+      "trustNotice": "Offline activation required. Send the .prequest privately to the publisher for review and import the issued .plicense on that device. Covered licenses keep their existing scope and expiry.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": [
-        "Download local licensing component"
-      ]
+      "resourceTitles": []
     },
     "pp-leadership": {
       "name": "PPLeaderShip · Commercial",
-      "description": "Company-level multi-project portfolio control: open multiple .pp files, compare project health, budgets, risks, and cross-project resources, and record strategic judgments and management decisions. Contact business@sklastu.com for pricing, support, or feedback.",
+      "description": "Compare duration-weighted and equal progress, inspect cross-project resource conflicts, and export decision receipts while keeping source projects read-only. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "Local shared offline licensing component 0.3.0, configured and started on first use; existing components should preserve device identity and other product cores.",
-        "macOS Apple Silicon or Linux ARM64/AMD64; Linux requires a Secret Service user session; initial setup requires Python 3.",
-        "Automatic device-code naming requires an Aide build with plugin-device-info-v1."
+        "Client only. Obtain the matching signed .ppupdate privately from the publisher before installing.",
+        "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
+        "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Opens multiple user-selected .pp files read-only. Management judgments and decisions are saved separately as .ppl. File opening and export use Aide host authorization.",
-      "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
+      "trustNotice": "Offline activation required. Send the .prequest privately to the publisher for review and import the issued .plicense on that device. Covered licenses keep their existing scope and expiry.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": [
-        "Download shared offline licensing component"
-      ]
+      "resourceTitles": []
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Plan projects with Gantt charts, architecture diagrams, requirements tracking, acceptance reviews and reports. Manage resources, procurement and inventory, capture stock data on mobile and collaborate through pp365. Embed images and files in Markdown designs. Attach large .pp projects to chat for on-demand reading and approved updates. Initial activation required. Eligible licenses remain valid on the same device when updating through License Center.",
+      "description": "Review delivery blockers and retests, check schedules against a reference date, and review decision receipts before applying changes. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "Updating without reactivation requires an Aide build with #1376 and a connected managed licensing service. Check for License Center in the Plugins panel before updating.",
-        "macOS Apple Silicon or Linux ARM64/AMD64. Linux requires a configured licensing service and a Secret Service session.",
-        "Large project operations and embedded attachments require an Aide build including #1375. Remote streaming was verified with pp365 server 0.1.2."
+        "Client only. Obtain the matching signed .ppupdate privately from the publisher before installing.",
+        "Requires the Aide License Center. Remote collaboration needs a build including Aide #1391.",
+        "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
-      "trustNotice": "Proprietary commercial software; public download does not mean free, open source, or licensed for use. Unauthorized installs remain on the activation page until a matching publisher-issued .plicense is imported. Release private keys, content keys, signing tools, and customer licenses are not included in market packages.",
+      "trustNotice": "Offline activation required. Send the .prequest privately to the publisher for review and import the issued .plicense on that device. Covered licenses keep their existing scope and expiry.",
       "license": "Proprietary · Offline activation required",
-      "resourceTitles": [
-        "PP 0.5.14 offline update for devices using License Center"
-      ]
+      "resourceTitles": []
     },
     "professional-resume": {
       "name": "Professional Resume",
