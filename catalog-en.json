@@ -178,9 +178,9 @@
     },
     "pp-customer": {
       "name": "PPCustomer · Commercial",
-      "description": "Use the same File menu and collapsible sidebar as PP to track milestones, risks and deliveries. Export approved customer reports and save feedback to writable pp365 projects. Contact business@sklastu.com for licensing and support.",
+      "description": "Check design versions in settings. Internal version details stay out of customer previews and exports. Use the same File menu and collapsible sidebar as PP to track milestones, risks and deliveries. Export approved customer reports and save feedback to writable pp365 projects. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The PPCustomer 0.3.11 ZIP includes signed, encrypted core 0.3.9. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "The PPCustomer 0.3.12 ZIP includes signed, encrypted core 0.3.12. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
         "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
@@ -191,9 +191,9 @@
     },
     "pp-leadership": {
       "name": "PPLeaderShip · Commercial",
-      "description": "Use the same File menu and collapsible sidebar as PP to compare progress, rank projects and review resource conflicts. Save decisions in a separate .ppl file while source projects stay read-only. Contact business@sklastu.com for licensing and support.",
+      "description": "Review design versions, status and effective dates without changing the source project. Use the same File menu and collapsible sidebar as PP to compare progress, rank projects and review resource conflicts. Save decisions in a separate .ppl file while source projects stay read-only. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The PPLeaderShip 0.1.7 ZIP includes signed, encrypted core 0.1.5. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "The PPLeaderShip 0.1.8 ZIP includes signed, encrypted core 0.1.8. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
         "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
@@ -204,9 +204,9 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Review delivery blockers and retests, check schedules against a reference date, and review decision receipts before applying changes. Contact business@sklastu.com for licensing and support.",
+      "description": "Manage design revisions from PA1 to Rev A. Freeze approved designs and branch on further edits. Review delivery blockers and retests, check schedules against a reference date, and review decision receipts before applying changes. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The ProfessionalProject 0.5.16 ZIP includes signed, encrypted core 0.5.15. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "The ProfessionalProject 0.5.17 ZIP includes signed, encrypted core 0.5.17. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
         "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
