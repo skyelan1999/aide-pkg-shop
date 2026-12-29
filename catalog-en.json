@@ -204,13 +204,13 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "See which task or design module a collaborator selected and preview typing before changes are saved. Track schedules, revisions and acceptance, and export PDF and offline HTML reports. Contact business@sklastu.com for licensing and support.",
+      "description": "Manage schedules, design revisions and acceptance. Use local MCP clients to read selected pp365 references, branch a frozen design, submit changes for review and verify the approved version.",
       "dependencies": [
-        "ProfessionalProject 0.5.24 includes signed, encrypted core 0.5.24. Aide verifies and installs it with the plugin.",
-        "Requires a connected License Center and an Aide build with bundled-license-core-v1. Live selections and typing previews require an updated Aide. Update pp365 for cross-device collaboration.",
+        "ProfessionalProject 0.5.25 includes signed, encrypted core 0.5.25. Aide verifies and installs it with the plugin.",
+        "Requires a connected License Center and Aide with bundled-license-core-v1. Update Aide to grant MCP access to individual pp365 references. Update pp365 for cross-device collaboration.",
         "Windows x64, Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
-      "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
+      "permissions": "External clients may access only the PP references you select. Changes require approval in Aide. Mobile collection uses employee pairing and area permissions.",
       "trustNotice": "For first activation, send the .prequest privately to the publisher for review, then import the issued .plicense on the requesting device. An existing valid license covering this update on the same device is reused automatically with the same scope and expiry.",
       "license": "Proprietary · Offline activation required",
       "resourceTitles": []
