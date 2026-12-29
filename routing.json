@@ -509,7 +509,7 @@
     {
       "id": "professional-project",
       "name": "ProfessionalProject · 商业版",
-      "version": "0.5.25",
+      "version": "0.5.26",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -549,7 +549,7 @@
         "extensions": [
           ".pp"
         ],
-        "summary": "核对排期、需求与验收，管理方案版本和分支，导出 PDF、离线网页、SVG 架构图或文档包。支持按引用核验 pp365 方案、导入定义和审批变更。商业版需离线激活。"
+        "summary": "核对排期、需求与验收，管理方案分支和风险。支持 pp365 增量保存、查看协作选区与输入、通过 Aide 和 MCP 提交并核验变更，导出 PDF、离线网页或文档包。商业版需离线激活。"
       }
     },
     {
