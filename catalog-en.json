@@ -204,10 +204,10 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Export PDF reports and offline HTML with clickable diagrams. Track design revisions, project schedules, delivery and acceptance, and view third-party component notices. Contact business@sklastu.com for licensing and support.",
+      "description": "See who updated a project and jump to changed tasks or design modules. Track schedules, revisions and acceptance, and export PDF reports and offline HTML. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The ProfessionalProject 0.5.21 ZIP includes signed, encrypted core 0.5.19. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
-        "Requires Aide with bundled-license-core-v1 support. Update older Aide builds first. Check that the License Center is connected before installing. Remote collaboration requires Aide #1391.",
+        "The ProfessionalProject 0.5.22 ZIP includes signed, encrypted core 0.5.19. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "Requires a connected License Center and an Aide build with bundled-license-core-v1. In-place updates require file revision support in Aide. Names appear when pp365 provides revision authors.",
         "Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",

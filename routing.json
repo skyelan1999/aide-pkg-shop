@@ -509,7 +509,7 @@
     {
       "id": "professional-project",
       "name": "ProfessionalProject · 商业版",
-      "version": "0.5.21",
+      "version": "0.5.22",
       "distribution": "public",
       "routing": {
         "keywords": [
@@ -549,7 +549,7 @@
         "extensions": [
           ".pp"
         ],
-        "summary": "在方案设计中导出 PDF、离线网页、SVG 架构图或文档包，管理方案版本、冻结和分支。查看第三方开源组件声明。支持项目需求、验收与排期管理。商业版需离线激活。"
+        "summary": "核对排期、需求与验收，管理方案版本和分支，导出 PDF、离线网页、SVG 架构图或文档包。查看协作更新并定位变更。商业版需离线激活。"
       }
     },
     {
