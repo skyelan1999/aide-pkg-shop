@@ -206,9 +206,9 @@
       "name": "ProfessionalProject · Commercial",
       "description": "See who updated a project and jump to changed tasks or design modules. Track schedules, revisions and acceptance, and export PDF reports and offline HTML. Contact business@sklastu.com for licensing and support.",
       "dependencies": [
-        "The ProfessionalProject 0.5.22 ZIP includes signed, encrypted core 0.5.19. Aide verifies and installs it automatically. No separate core download or manual file copy is needed.",
+        "ProfessionalProject 0.5.23 includes signed, encrypted core 0.5.23. Aide verifies and installs it with the plugin.",
         "Requires a connected License Center and an Aide build with bundled-license-core-v1. In-place updates require file revision support in Aide. Names appear when pp365 provides revision authors.",
-        "Apple silicon Macs and Linux on ARM64 or AMD64."
+        "Windows x64, Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "Project writes and mobile data collection use host permissions, employee pairing, and area authorization.",
       "trustNotice": "For first activation, send the .prequest privately to the publisher for review, then import the issued .plicense on the requesting device. An existing valid license covering this update on the same device is reused automatically with the same scope and expiry.",
