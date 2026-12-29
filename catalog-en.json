@@ -204,10 +204,10 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Manage schedules, design revisions and acceptance. Use local MCP clients to read selected pp365 references, branch a frozen design, submit changes for review and verify the approved version.",
+      "description": "Manage schedules, revisions, risks and acceptance. Save large pp365 projects incrementally. Use authorized MCP clients to read selected references, submit changes and verify approved updates.",
       "dependencies": [
-        "ProfessionalProject 0.5.25 includes signed, encrypted core 0.5.25. Aide verifies and installs it with the plugin.",
-        "Requires a connected License Center and Aide with bundled-license-core-v1. Update Aide to grant MCP access to individual pp365 references. Update pp365 for cross-device collaboration.",
+        "ProfessionalProject 0.5.26 includes signed, encrypted core 0.5.26. Aide verifies and installs it with the plugin.",
+        "Requires a connected License Center and Aide with bundled-license-core-v1. Update Aide and pp365 for incremental saves and cross-device collaboration. Select permitted MCP references in Aide.",
         "Windows x64, Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "External clients may access only the PP references you select. Changes require approval in Aide. Mobile collection uses employee pairing and area permissions.",
