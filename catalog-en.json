@@ -204,10 +204,10 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Manage schedules, revisions, risks and acceptance. Save large pp365 projects incrementally. Use authorized MCP clients to read selected references, submit changes and verify approved updates.",
+      "description": "Design approval workflows with assigned owners, outcome paths and attachments. Track QA issues and supplier qualification alongside schedules, design revisions and acceptance. Work offline, save incrementally to pp365 or submit changes through authorized MCP clients.",
       "dependencies": [
-        "ProfessionalProject 0.5.26 includes signed, encrypted core 0.5.26. Aide verifies and installs it with the plugin.",
-        "Requires a connected License Center and Aide with bundled-license-core-v1. Update Aide and pp365 for incremental saves and cross-device collaboration. Select permitted MCP references in Aide.",
+        "ProfessionalProject 0.5.27 includes signed, encrypted core 0.5.27. Aide verifies and installs it with the plugin.",
+        "Requires a connected License Center and Aide with bundled-license-core-v1. Account binding and workflow actions require an Aide build with #1458. Update Aide and pp365 for multi-account collaboration and incremental saves. Select permitted MCP references in Aide.",
         "Windows x64, Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
       "permissions": "External clients may access only the PP references you select. Changes require approval in Aide. Mobile collection uses employee pairing and area permissions.",
