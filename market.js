@@ -62,12 +62,20 @@ const parseJSON=data=>JSON.parse(new TextDecoder().decode(data));
 async function mirrorFile(mirror,ref,path,limit){
  const query=path+'?ref='+ref;
  if(mirror.raw)return marketBytes(mirror.api+'raw/'+query,limit);
- // Gitee raw redirects lack CORS. Use only the public contents API, never
- // the download URL returned by it.
- const file=parseJSON(await marketBytes(mirror.api+'contents/'+query,4*Math.ceil(limit/3)+8192));
+ // Gitee raw redirects lack CORS. Never use a download URL from the response.
+ const maxJSON=4*Math.ceil(limit/3)+8192;
+ const file=parseJSON(await marketBytes(mirror.api+'contents/'+query,maxJSON));
  if(file.type!=='file'||file.path!==path||file.encoding!=='base64'||!Number.isSafeInteger(file.size)||
-    file.size<1||file.size>limit||typeof file.content!=='string'||file.content.length!==4*Math.ceil(file.size/3))throw invalidSize();
- const decoded=atob(file.content);
+    file.size<1||file.size>limit||typeof file.content!=='string'||file.content.length>4*Math.ceil(file.size/3))throw invalidSize();
+ let decoded=file.content.length===4*Math.ceil(file.size/3)?atob(file.content):'';
+ // Contents can return HTTP 200 with the correct size but missing binary
+ // bytes. Retry only that Git object, once. The caller still verifies SHA-256.
+ if(decoded.length<file.size&&typeof file.sha==='string'&&/^[a-f0-9]{40}$/.test(file.sha)){
+  const blob=parseJSON(await marketBytes(mirror.api+'git/blobs/'+file.sha,maxJSON));
+  if(blob.sha!==file.sha||blob.size!==file.size||blob.encoding!=='base64'||
+     typeof blob.content!=='string'||blob.content.length!==4*Math.ceil(file.size/3))throw invalidSize();
+  decoded=atob(blob.content);
+ }
  if(decoded.length!==file.size)throw invalidSize();
  const bytes=new Uint8Array(file.size);
  for(let i=0;i<bytes.length;i++)bytes[i]=decoded.charCodeAt(i);

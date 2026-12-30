@@ -9,8 +9,10 @@ const first=Buffer.alloc(4<<20,0x41),last=Buffer.from('zip end'),zip=Buffer.conc
 const artifact={package:'packages/demo/v1.zip',bytes:zip.length,sha256:hash(zip)};
 const ref='a'.repeat(40),branch='main',folder='parts/'+artifact.sha256+'/';
 const api='/api/v5/repos/skyelan/aide-pkg-shop/';
+const object='b'.repeat(40);
 async function test(mode){
  const trace=[],steps=[],unexpected=[];
+ const short=mode.startsWith('short-');
  ctx.fetch=async (url,opts)=>{
   trace.push(url);
   if(opts.credentials!=='omit'||opts.redirect!=='error'||!opts.signal)unexpected.push(opts);
@@ -19,8 +21,12 @@ async function test(mode){
   const host=atom?'https://api.atomgit.com':'https://gitee.com';
   const target=host+api;
   if(url===target+'branches/'+branch){
-   if(atom&&mode==='limited')return new Response(null,{status:429});
+   if(atom&&(mode==='limited'||short))return new Response(null,{status:429});
    return Response.json({commit:atom?{id:ref}:{sha:ref}});
+  }
+  if(!atom&&url===target+'git/blobs/'+object){
+   const data=mode==='short-corrupt'?Buffer.alloc(last.length):last;
+   return Response.json({sha:mode==='short-wrong-id'?ref:object,size:data.length,encoding:'base64',content:data.toString('base64')});
   }
   const parent=target+(atom?'raw/':'contents/')+folder;
   const name=url.slice(parent.length).split('?')[0];
@@ -38,11 +44,16 @@ async function test(mode){
     break;
    default:unexpected.push(url);throw Error('unexpected request');
   }
-  return atom?new Response(bytes):Response.json({type:'file',path:folder+name,encoding:'base64',size:bytes.length,content:bytes.toString('base64')});
+  if(atom)return new Response(bytes);
+  const raw=short&&name==='0001.part'?bytes.subarray(0,2):bytes;
+  return Response.json({type:'file',path:folder+name,sha:mode==='short-unsafe'?'../other':object,
+   download_url:'https://example.org/untrusted',encoding:'base64',size:bytes.length,content:raw.toString('base64')});
  };
  const result=ctx.verifiedPackageBytes(artifact,s=>steps.push(s));
- if(mode==='both-bad')await assert.rejects(result,/Verification failed/);
+ if(mode==='both-bad'||mode==='short-corrupt')await assert.rejects(result,/Verification failed/);
+ else if(mode==='short-unsafe'||mode==='short-wrong-id')await assert.rejects(result,/Unexpected download size/);
  else assert.deepEqual(Buffer.from(await result),zip);
+ assert.equal(trace.filter(url=>url.includes('git/blobs/')).length,short&&mode!=='short-unsafe'?1:0);
  assert.deepEqual(unexpected,[]);
  assert.equal(trace[0],'../'+artifact.package);
  if(mode==='primary')assert.equal(trace.length,1);
@@ -54,7 +65,8 @@ async function test(mode){
  }
 }
 (async()=>{
- for(const mode of ['primary','atom','limited','bad-manifest','corrupt','missing','bad-total','both-bad'])await test(mode);
+ for(const mode of ['primary','atom','limited','bad-manifest','corrupt','missing','bad-total','both-bad',
+                    'short-recovered','short-wrong-id','short-unsafe','short-corrupt'])await test(mode);
  const small=Buffer.from('tiny');
  const requests=[];
  ctx.fetch=async url=>{requests.push(url);return requests.length===1?new Response(null,{status:429}):new Response(small);};

@@ -44,6 +44,8 @@ GitHub 和 GitHub Pages 继续提供完整插件 ZIP。大于 4 MiB 的公开插
 2. `python3 scripts/verify_catalog.py` 只验收已有分片，缺片、错误清单、内容不符或多余文件都会导致失败。将市场目录、公开 ZIP 和 `parts/` 一起提交到 `main`。网站的 `public/` 保留原始整包，分片由国内仓库直接提供。私有展示条目不参与。
 3. 清单路径为 `parts/<整包 SHA-256>/manifest.json`，字段为 `schemaVersion`、`bytes`、`sha256`、`partBytes`、`parts`。从 `0000.part` 起每片最大 4 MiB。Aide 对清单和分片使用同一目录提交，网页在每个备份站固定一次 main 提交。两者按目录中的整包 SHA-256 构造路径，逐片校验后复核整个 ZIP 的字节数和摘要。缺片或损坏时自动尝试下一站。
 
+网页从 Gitee 下载时，如果文件接口返回的内容比声明的字节数少，会用同一文件的 Git 对象 ID 补取一次。对象 ID、长度或 SHA-256 校验失败时不保存 ZIP。
+
 ## 回退
 
 回退目录提交即可停止推荐新版本；客户端不会自动卸载已安装插件。已安装插件按 Aide 的升级备份和恢复说明处理。不要原地覆盖已发版 ZIP。
