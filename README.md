@@ -26,6 +26,7 @@ Aide 官方目录、可直接下载的插件 ZIP 和静态市场网站。市场�
 python3 scripts/build_catalog.py --aide ../aide --ref <明确审阅过的Aide提交>
 python3 scripts/verify_catalog.py
 node --check market.js
+node scripts/test-market-parts.cjs
 python3 -m http.server 8765 --directory public
 ```
 
@@ -34,6 +35,14 @@ python3 -m http.server 8765 --directory public
 GitHub Pages workflow 仅发布 `public/`，其中只含静态网站、目录及被目录引用的包。首次发布需仓库开启 Pages 的 GitHub Actions 构建。
 
 中文页面位于根路径，英文页面位于 `en/`。`catalog-en.json` 只覆盖名称、摘要、依赖、权限和组件标题等展示文本；`market.js` 始终从原 `catalog.json` 读取包路径、字节数、SHA-256、分发状态与安装信息。英文详情的原始 README 和更新记录保留中文并折叠展示。新增或删除条目时必须同步英文覆盖表，`verify_catalog.py` 会要求两种目录的条目 ID 完全一致，并把英文页面和覆盖表一并组装进 `public/`。
+
+## 国内镜像分片
+
+GitHub 和 GitHub Pages 继续提供完整插件 ZIP。大于 4 MiB 的公开插件安装包在打包时额外生成分片。安装、更新、下载插件 ZIP 都先尝试整包主源，失败后依次尝试 AtomGit 和 Gitee。国内源小包直接下载，大包按序合并，最终交付原始 ZIP。
+
+1. `scripts/build_catalog.py` 在生成目录时自动生成 `parts/`。只更新独立插件时，先更新目录，再执行 `python3 scripts/verify_catalog.py --prepare-parts`。若有旧分片，重建时会把旧目录保留在忽略的 `.agent-state/` 下。
+2. `python3 scripts/verify_catalog.py` 只验收已有分片，缺片、错误清单、内容不符或多余文件都会导致失败。将市场目录、公开 ZIP 和 `parts/` 一起提交到 `main`。网站的 `public/` 保留原始整包，分片由国内仓库直接提供。私有展示条目不参与。
+3. 清单路径为 `parts/<整包 SHA-256>/manifest.json`，字段为 `schemaVersion`、`bytes`、`sha256`、`partBytes`、`parts`。从 `0000.part` 起每片最大 4 MiB。Aide 对清单和分片使用同一目录提交，网页在每个备份站固定一次 main 提交。两者按目录中的整包 SHA-256 构造路径，逐片校验后复核整个 ZIP 的字节数和摘要。缺片或损坏时自动尝试下一站。
 
 ## 回退
 

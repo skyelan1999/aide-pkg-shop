@@ -3,6 +3,7 @@
 import argparse, hashlib, io, json, re, subprocess, tempfile, zipfile
 from pathlib import Path
 from routing import write as write_routing
+from market_parts import build_parts
 from bundled_package import CLIENT_LIMIT, validate_bundle_metadata
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
@@ -88,6 +89,7 @@ def main():
  items.extend(load_listings())
  catalog=dict(schemaVersion=1,title='Aide 官方插件市场',sourceCommit=commit,plugins=[p for p in items if p.get('distribution')!='private'],privateListings=[p for p in items if p.get('distribution')=='private'])
  write_routing(catalog)
+ build_parts(ROOT,catalog)
  (ROOT/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(dict(plugins=len(items),sourceCommit=commit,bytes=sum(x.get('bytes',0)+x.get('bundledPackage',{}).get('bytes',0) for x in items))))
 if __name__=='__main__':main()

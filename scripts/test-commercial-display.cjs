@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const src=fs.readFileSync(path.join(__dirname,'../market.js'),'utf8');
 const {webcrypto,createHash}=require('node:crypto');
-const context=vm.createContext({URL,crypto:webcrypto,base:'../',english:true});
+const context=vm.createContext({URL,AbortController,clearTimeout,setTimeout,TextDecoder,atob,crypto:webcrypto,base:'../',english:true});
 vm.runInContext(src.slice(src.indexOf('function safePackage('),src.indexOf('function routingTerm(')),context);
 const feature='bundled-license-core-v1',MiB=1024*1024;
 const item=JSON.parse(fs.readFileSync(path.join(__dirname,'../listings/pp-customer.json'),'utf8'));
@@ -60,11 +60,11 @@ async function testDownload(){
  p.bundledPackage=artifact(p.id,createHash('sha256').update(data).digest('hex'),data.length);
  let response=data,declared=data.length;
  context.fetch=async path=>{
-  assert.equal(path,'../'+p.bundledPackage.package);
-  return {ok:true,headers:{get:()=>declared},arrayBuffer:async()=>response};
+  if(path!=='../'+p.bundledPackage.package)throw Error('mirror unavailable');
+  return new Response(response,{headers:{'Content-Length':String(declared)}});
  };
  const download=()=>context.verifiedPackageBytes(context.downloadPackage(p));
- assert.equal(await download(),data);
+ assert.deepEqual(Buffer.from(await download()),data);
  response=Buffer.alloc(data.length,2);
  await assert.rejects(download(),/Verification failed/);
  response=data.subarray(0,1024);

@@ -23,15 +23,86 @@ function downloadPackage(p){
  const matches=a=>a.package==='packages/'+p.id+'/'+p.version+'-'+a.sha256.slice(0,12)+'.zip';
  return matches(p)&&matches(b)?b:null;
 }
-async function verifiedPackageBytes(artifact){
- const r=await fetch(base+artifact.package);
- if(!r.ok)throw Error((english?'Download failed: HTTP ':'下载失败：HTTP ')+r.status);
- if(Number(r.headers.get('Content-Length'))>artifact.bytes)throw Error(english?'Unexpected download size':'下载大小异常');
- const data=await r.arrayBuffer();
- if(data.byteLength!==artifact.bytes)throw Error(english?'Incomplete download':'下载不完整');
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(b=>b.toString(16).padStart(2,'0')).join('');
- if(hash!==artifact.sha256)throw Error(english?'Verification failed; file not saved':'校验失败，文件未保存');
+const partBytes=4*1024*1024;
+const mirrors=[
+ {name:'AtomGit',api:'https://api.atomgit.com/api/v5/repos/skyelan/aide-pkg-shop/',raw:true},
+ {name:'Gitee',api:'https://gitee.com/api/v5/repos/skyelan/aide-pkg-shop/',raw:false}
+];
+const invalidSize=()=>Error(english?'Unexpected download size':'下载大小异常');
+const invalidHash=()=>Error(english?'Verification failed; file not saved':'校验失败，文件未保存');
+async function checkedBytes(data,size,hash){
+ if(data.byteLength!==size)throw Error(english?'Incomplete download':'下载不完整');
+ const digest=await crypto.subtle.digest('SHA-256',data);
+ if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==hash)throw invalidHash();
  return data;
+}
+// Limit actual bytes even when Content-Length is absent, and reset the idle
+// timer on progress so a slow but working link can finish a large download.
+async function marketBytes(url,limit){
+ const controller=new AbortController();
+ let timer;
+ const renew=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),25000);};
+ try{
+  renew();
+  const r=await fetch(url,{signal:controller.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  if(Number(r.headers.get('Content-Length'))>limit)throw invalidSize();
+  const reader=r.body.getReader(),data=new Uint8Array(limit);
+  let used=0;
+  for(;;){
+   const {value,done}=await reader.read();
+   if(done)return data.subarray(0,used);
+   if(value.byteLength>limit-used)throw invalidSize();
+   data.set(value,used);used+=value.byteLength;
+   if(value.byteLength)renew();
+  }
+ }catch(error){controller.abort();throw error;}finally{clearTimeout(timer);}
+}
+const parseJSON=data=>JSON.parse(new TextDecoder().decode(data));
+async function mirrorFile(mirror,ref,path,limit){
+ const query=path+'?ref='+ref;
+ if(mirror.raw)return marketBytes(mirror.api+'raw/'+query,limit);
+ // Gitee raw redirects lack CORS. Use only the public contents API, never
+ // the download URL returned by it.
+ const file=parseJSON(await marketBytes(mirror.api+'contents/'+query,4*Math.ceil(limit/3)+8192));
+ if(file.type!=='file'||file.path!==path||file.encoding!=='base64'||!Number.isSafeInteger(file.size)||
+    file.size<1||file.size>limit||typeof file.content!=='string'||file.content.length!==4*Math.ceil(file.size/3))throw invalidSize();
+ const decoded=atob(file.content);
+ if(decoded.length!==file.size)throw invalidSize();
+ const bytes=new Uint8Array(file.size);
+ for(let i=0;i<bytes.length;i++)bytes[i]=decoded.charCodeAt(i);
+ return bytes;
+}
+async function mirrorPackage(mirror,a,progress){
+ if(a.bytes<=partBytes)return mirrorFile(mirror,'main',a.package,a.bytes);
+ const branch=parseJSON(await marketBytes(mirror.api+'branches/main',1<<20));
+ const ref=branch.commit?.id||branch.commit?.sha;
+ if(typeof ref!=='string'||!/^[0-9a-f]{40}$/.test(ref))throw invalidHash();
+ const path='parts/'+a.sha256+'/';
+ const m=parseJSON(await mirrorFile(mirror,ref,path+'manifest.json',4096));
+ if(m.schemaVersion!==1||m.sha256!==a.sha256||m.bytes!==a.bytes||m.partBytes!==partBytes||
+    !Array.isArray(m.parts)||m.parts.length!==Math.ceil(a.bytes/partBytes)||
+    m.parts.some(h=>typeof h!=='string'||!/^[0-9a-f]{64}$/.test(h)))throw invalidHash();
+ const data=new Uint8Array(a.bytes);
+ for(let i=0;i<m.parts.length;i++){
+  const offset=i*partBytes,size=Math.min(partBytes,a.bytes-offset);
+  progress(mirror.name+' · '+(i+1)+'/'+m.parts.length);
+  const part=await mirrorFile(mirror,ref,path+String(i).padStart(4,'0')+'.part',size);
+  data.set(await checkedBytes(part,size,m.parts[i]),offset);
+ }
+ return data;
+}
+async function verifiedPackageBytes(artifact,progress=()=>{}){
+ const failures=[];
+ for(const mirror of [null,...mirrors]){
+  const name=mirror?.name||'GitHub';
+  try{
+   progress(name);
+   const data=mirror?await mirrorPackage(mirror,artifact,progress):await marketBytes(base+artifact.package,artifact.bytes);
+   return await checkedBytes(data,artifact.bytes,artifact.sha256);
+  }catch(e){failures.push(name+' · '+e.message);}
+ }
+ throw Error(failures.join(' / '));
 }
 function packageSize(a){
  return a.bytes>=1024*1024?(a.bytes/(1024*1024)).toFixed(1)+' MiB':Math.ceil(a.bytes/1024)+' KiB';
@@ -83,7 +154,7 @@ function details(p){
   if(busy||!artifact)return;
   busy=true;download.disabled=true;status.textContent=english?'Downloading and verifying…':'正在下载并校验…';
   try{
-   const data=await verifiedPackageBytes(artifact);
+   const data=await verifiedPackageBytes(artifact,source=>{status.textContent=(english?'Downloading and verifying · ':'正在下载并校验 · ')+source;});
    const url=URL.createObjectURL(new Blob([data],{type:'application/zip'})),a=node('a');
    a.href=url;a.download='aide-pkg-'+p.id+'-v'+p.version+'.zip';document.body.append(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),60000);

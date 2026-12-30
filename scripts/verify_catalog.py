@@ -3,6 +3,8 @@
 import base64, hashlib, io, json, shutil, stat, subprocess, zipfile
 from urllib.parse import urlsplit
 from pathlib import Path
+import argparse
+from market_parts import build_parts, verify_parts
 from routing import build_index,metadata
 from build_catalog import RETIRED_PLUGIN_IDS,load_listings,validate_host_features
 from bundled_package import CLIENT_LIMIT, COMMERCIAL_CLIENT_IDS, validate_bundle_metadata, verify_bundled_package
@@ -57,7 +59,7 @@ def verify_package_manifest(z, ident, version):
  assert isinstance(entry,str) and entry and not entry.startswith('/') and '\\' not in entry and '..' not in Path(entry).parts
  assert prefix+entry in names and not z.getinfo(prefix+entry).is_dir(), 'plugin entrypoint missing'
 
-def main():
+def main(prepare=False):
  if not __debug__:raise RuntimeError('Catalog verification requires Python assertions')
  d=json.loads((ROOT/'catalog.json').read_text());assert d['schemaVersion']==1
  assert all(p.get('routing') is not None for p in d['plugins']+d.get('privateListings',[])), 'routing metadata missing; run python3 scripts/routing.py'
@@ -128,4 +130,9 @@ def main():
     assert hashlib.sha256(target.read_bytes()).hexdigest()==artifact['sha256']
  (out/'.nojekyll').write_text('')
  print(f'PASS {len(seen)} listings, {len(seen)-len(private_ids)} public packages, {len(private_ids)} private listings, {total} public bytes; public site assembled')
-if __name__=='__main__':main()
+ if prepare:build_parts(ROOT,d)
+ print(f'PASS {verify_parts(ROOT,d)} public plugin parts match the original ZIPs')
+if __name__=='__main__':
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--prepare-parts',action='store_true',help='regenerate parts/ for the current public catalog before verification')
+ main(parser.parse_args().prepare_parts)

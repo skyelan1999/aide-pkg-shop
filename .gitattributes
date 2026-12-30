@@ -1,0 +1,2 @@
+parts/**/*.part binary
+parts/**/manifest.json text eol=lf
