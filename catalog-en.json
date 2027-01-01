@@ -204,9 +204,9 @@
     },
     "professional-project": {
       "name": "ProfessionalProject · Commercial",
-      "description": "Arrange architecture diagrams, review design versions, configure approvals, and track QA and supplier eligibility. Work offline, save incrementally to pp365 or resume attachment transfers with authorized MCP clients.",
+      "description": "Explore architecture diagrams one level at a time, find modules, and trace incoming and outgoing links. Manage approvals, QA and suppliers. Work offline, save changes to pp365 or resume attachment transfers with authorized MCP clients.",
       "dependencies": [
-        "ProfessionalProject 0.5.29 includes signed, encrypted core 0.5.28. Aide verifies and installs it with the plugin.",
+        "ProfessionalProject 0.5.30 includes signed, encrypted core 0.5.28. Aide verifies and installs it with the plugin.",
         "Requires a connected License Center and Aide with bundled-license-core-v1. Account binding and workflow actions require an Aide build with #1458. Update Aide and pp365 for multi-account collaboration and incremental saves. Chunked MCP transfers require Aide #1459 and an authorized reference.",
         "Windows x64, Apple silicon Macs and Linux on ARM64 or AMD64."
       ],
